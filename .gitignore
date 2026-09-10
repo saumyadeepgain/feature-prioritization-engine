@@ -1,13 +1,45 @@
+# Python bytecode and cache
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
 .pytest_cache/
-.ipynb_checkpoints/
-*.egg-info/
-dist/
-build/
+.coverage
+htmlcov/
+
+# Environments
 .venv/
 env/
 venv/
+ENV/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Packaging and distribution
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+
+# Secrets and environment variables
+.env
+.env.*
+*.pem
+*.key
+
+# Editor and IDE configurations
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS artifacts
 .DS_Store
 Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Logs
+*.log
