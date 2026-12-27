@@ -1,5 +1,11 @@
 # Feature prioritization under a capacity constraint
 
+[Open Cartscope](https://saumyadeep-gain.onrender.com/cartscope.html#roadmap) · [Launch Python dashboard](https://roadmap-sgain.onrender.com) · [Project portfolio](https://saumyadeep-gain.onrender.com/)
+
+The companion [Cartscope workspace](https://saumyadeep-gain.onrender.com/cartscope.html) connects an e-commerce funnel to an experiment and a release plan. It runs in the browser with a simulated shop or a local CSV. See [the store walkthrough](CARTSCOPE.md) for GA4 export, assumptions and tests.
+
+The hosted Python demo uses sample data and may take a minute or two to wake up.
+
 A product team has **25 person-weeks** and ten proposals. Which features should make the next release? Explore how RICE, ICE and WSJF change the order, then compare a ranked roadmap with a combination that fits the budget.
 
 [Sample backlog](data/sample_backlog.csv) · [Scoring formulas](src/scoring.py) · [Capacity solver](src/capacity.py) · [Dashboard](app.py)
