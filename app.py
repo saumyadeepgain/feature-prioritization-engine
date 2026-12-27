@@ -3,6 +3,7 @@ Feature Prioritization Engine (RICE / ICE / WSJF)
 Interactive Streamlit Application
 """
 
+import os
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -110,11 +111,15 @@ with st.sidebar:
 
     st.markdown("---")
     st.subheader("📁 Backlog Source")
-    preset_choice = st.selectbox(
-        "Load Preset Backlog",
-        ["Default: SaaS Portfolio Backlog (10 Initiatives)", "Upload Custom CSV", "Reset to Default"],
-        index=0,
-    )
+    if os.getenv("PUBLIC_DEMO") == "1":
+        st.caption("Explore ten sample initiatives. For private backlogs, run the app locally.")
+        preset_choice = "Sample"
+    else:
+        preset_choice = st.selectbox(
+            "Load Preset Backlog",
+            ["Default: SaaS Portfolio Backlog (10 Initiatives)", "Upload Custom CSV", "Reset to Default"],
+            index=0,
+        )
 
     if preset_choice == "Reset to Default":
         st.session_state.backlog_df = load_default_backlog()
