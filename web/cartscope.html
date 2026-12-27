@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Analyze a store funnel, plan an A/B test and choose work within a time budget. Run it in your browser with a sample or your own counts.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+<title>Cartscope · Store analytics</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="desk.css">
+<script defer src="analysis.js"></script><script defer src="backlog.js"></script><script defer src="desk.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="cartscope.html"><img src="mark.svg" alt="" width="36" height="36">Cartscope</a>
+<nav aria-label="Workspace"><a href="#funnel">Funnel</a><a href="#experiment">Experiment</a><a href="#roadmap">Roadmap</a></nav>
+<a class="out" href="./">Portfolio ↗</a></div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to use Cartscope.</noscript>
+<div class="bar headline">
+<div><div class="tag" id="origin">Simulated shop</div><h1 id="heading">Conversion funnel</h1></div>
+<div class="actions"><button id="load">Import CSV</button><button class="primary" id="save">Export brief ↓</button></div>
+</div>
+<section id="funnel">
+<div class="split">
+<article class="chart">
+<div class="bar"><h2>Shopping journey</h2><select id="device" aria-label="Filter device"></select></div>
+<div id="graphic"></div>
+<div class="bar baseline"><span>View to purchase</span><strong id="conversion"></strong></div>
+</article>
+<article class="dark">
+<div class="tag">What if</div><h2 id="insight"></h2>
+<label>Step to improve<select id="step"><option value="0">Product view → Cart</option><option value="1" selected>Cart → Checkout</option><option value="2">Checkout → Purchase</option></select></label>
+<label class="bar" for="lift">Absolute lift <output id="points"></output></label>
+<input type="range" id="lift" min="0.5" max="15" value="3" step="0.5">
+<div class="stat" id="increment" aria-live="polite"></div>
+<p id="assumption"></p>
+<button class="lime" id="design">Plan an experiment →</button>
+</article>
+</div>
+<article><div class="bar"><h2>Compare devices</h2><span class="sub">Select a row to explore</span></div>
+<div class="scroll"><table><thead><tr><th>Device</th><th>Visitors</th><th>Cart users</th><th>Checkout starts</th><th>Buyers</th><th>Cart → Checkout</th><th>Conversion</th></tr></thead><tbody id="breakdown"></tbody></table></div>
+</article>
+<details><summary>How to read these counts</summary><p>Each row counts unique visitors who got as far as each step. Use one device group per visitor. A gap points to a step worth investigating. Check tracking, audience mix and traffic sources before assigning a cause.</p>
+<p>The sample comes from a <a href="https://github.com/saumyadeepgain/funnel-retention-analysis">simulated GA4 event log</a>. It uses distinct visitors per stage. The optional SQL export applies a stricter sequence and one first-view device.</p></details>
+</section>
+<section id="experiment" hidden>
+<div class="split">
+<article><div class="bar"><h2 id="context"></h2><a href="#funnel">Edit funnel</a></div>
+<p id="hypothesis"></p>
+<div class="pair"><label>Minimum lift (pp)<input id="mde" type="number" min="0.1" max="99" step="0.1" value="3"></label>
+<label>Eligible users per day<input id="daily" type="number" min="1" max="1000000000" value="500"></label></div>
+<div id="sample" aria-live="polite"></div>
+<p>Use your measured daily volume. The default 500 is illustrative. Split new eligible users equally, keep assignments fixed and wait for every outcome window to close.</p>
+<p>Two-sided test at 5% significance and 80% power. The calculation assumes independent users and a fixed end date. Check purchase rate, revenue per eligible user and page latency before rollout.</p>
+<button id="propose" class="primary">Draft a roadmap item →</button>
+</article>
+<article><div class="bar"><h2>Read a finished test</h2><button class="text" id="example">Load game example</button></div>
+<p id="abnote">Enter independent group totals and successes from a completed 50/50 test. These counts are separate from the funnel.</p>
+<form id="test"><div class="pair">
+<label>A · Users<input id="a" type="number" required min="1" max="10000000000"></label><label>A · Successes<input id="x" type="number" required min="0" max="10000000000"></label>
+<label>B · Users<input id="b" type="number" required min="1" max="10000000000"></label><label>B · Successes<input id="y" type="number" required min="0" max="10000000000"></label></div>
+<button class="primary">Compare groups</button></form>
+<div id="result" aria-live="polite"></div></article>
+</div></section>
+<section id="roadmap" hidden>
+<article><div class="bar"><h2>Release plan</h2><div class="actions"><button id="toggle"></button><button class="primary" id="new">+ Add feature</button></div></div>
+<p id="scope"></p>
+<label for="budget" class="bar">Team capacity <output id="weeks"></output></label><input id="budget" type="range" min=".5" max="100" step=".5" value="25">
+<div id="capacity" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Weeks</th><th>RICE</th><th>Plan</th><th>Actions</th></tr></thead><tbody id="items"></tbody></table></div>
+<p>RICE ranks reach × impact × confidence ÷ effort. The optimizer maximizes total value (10 × impact × confidence per item) within capacity. These are planning assumptions. Review dependencies before committing.</p></article>
+</section>
+<footer class="bar"><span>Data stays in this tab. Export before refreshing.</span><a href="https://github.com/saumyadeepgain/feature-prioritization-engine/tree/main/web">Source on GitHub ↗</a></footer>
+</main>
+<dialog id="importer"><div class="bar"><h2>Use store data</h2><button class="text close">Close</button></div>
+<p>Choose a CSV with one row per device. Use whole counts for visitors, cart users, checkout starts and buyers in the same date range. Omit names and IDs. Maximum 50 rows, 64 KB.</p>
+<div class="actions"><a href="funnel.csv" download>CSV template ↓</a><a href="ga4.sql" download>GA4 query ↓</a></div>
+<details><summary>Export from GA4 in BigQuery</summary><p>Use an existing GA4 export. Replace the project, dataset and dates in the query, review estimated bytes billed, then run it in BigQuery. Save the result as CSV with headers and choose it below. Counts use first product view and strictly later events within the selected period.</p></details>
+<label>Aggregate CSV<input type="file" id="file" accept=".csv,text/csv"></label><p id="error" role="alert"></p>
+<button id="reset">Use simulated shop</button></dialog>
+<dialog id="editor"><div class="bar"><h2>Feature assumptions</h2><button class="text close">Close</button></div>
+<form id="feature"><label>Feature name<input id="title" maxlength="110" required pattern=".*\S.*"></label><div class="pair">
+<label>Users reached<input type="number" id="reach" min="1" max="50000000000" required></label>
+<label>Impact (0.1 to 3)<input type="number" id="impact" min=".1" max="3" step=".1" required></label>
+<label>Confidence (%)<input type="number" id="confidence" min="10" max="100" step="10" required></label>
+<label>Person-weeks<input type="number" id="effort" min=".5" max="100" step=".5" required></label></div>
+<button class="primary">Save feature</button></form></dialog>
+</body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saumyadeep Gain · Product, data & architecture</title>
+<meta name="description" content="A portfolio of product experiments, building analytics, and machine learning by Saumyadeep Gain, an architecture student at IIT Kharagpur.">
+<link rel="stylesheet" href="portfolio.css"><link rel="icon" href="drawing.svg">
+</head>
+<body>
+<header class="row"><a class="name" href="./"><span class="stamp">SG</span>Saumyadeep Gain</a><nav><a href="#work">Projects</a><a href="https://github.com/saumyadeepgain">GitHub ↗</a></nav></header>
+<main>
+<section class="intro">
+<div><span class="kicker">Architecture &nbsp;/&nbsp; IIT Kharagpur</span>
+<h1>Saumyadeep<br><em>Gain</em></h1>
+<p>I study how people move through buildings and digital products. I use data to find where they get stuck and design ways to test an improvement.</p>
+<div class="actions"><a class="blue" href="cartscope.html">Try Cartscope <span>↗</span></a><a href="#work">Explore 10 projects ↓</a></div></div>
+<figure><img src="drawing.svg" alt="An exploded axonometric study of a courtyard building, drawn with a blue circulation path and stacked floor plates."><figcaption>Fig. 01 &nbsp; / &nbsp; Circulation study</figcaption></figure></section>
+<section class="feature">
+<div><div class="kicker">Featured product &nbsp; / &nbsp; 01</div><h2>Cartscope</h2><p>Where do shoppers leave? Compare devices, size a checkout experiment and choose a release that fits the team’s time budget.</p>
+<p>Try the simulated store or import your own aggregate CSV. All calculations run in your browser.</p><div class="actions"><a href="cartscope.html" class="lime">Open workspace ↗</a><a href="https://github.com/saumyadeepgain/feature-prioritization-engine/tree/main/web">View source</a></div></div>
+<div class="chart"><h3>From cart to checkout</h3><div class="kicker">Simulated store · Share of cart users</div>
+<div class="line"><span>Desktop</span><strong>68.1%</strong></div><div class="track"><div class="bar desktop"></div></div>
+<div class="line"><span>Tablet</span><strong>56.6%</strong></div><div class="track"><div class="bar tablet"></div></div>
+<div class="line"><span>Mobile</span><strong>41.4%</strong></div><div class="track"><div class="bar mobile"></div></div>
+</div></section>
+<section id="work">
+<div class="row"><h2>Project index</h2><span class="kicker">01 — 10</span></div>
+<p>Start with a live demo or open a repository for the data, code and limitations. The three Python demos can take a minute to wake up.</p>
+<div id="projects">
+<article>
+<span class="num">01</span>
+<div><h3>Checkout drop-off</h3><div class="kicker">Product analytics · SQL</div></div>
+<p>In 15,000 simulated visits by distinct users, mobile and desktop cart rates were close. The gap opened when shoppers started checkout.</p><div class="actions"><a href="https://funnel-sgain.onrender.com" class="demo" aria-label="Try Checkout drop-off">Demo ↗</a><a href="https://github.com/saumyadeepgain/funnel-retention-analysis" aria-label="Checkout drop-off on GitHub">Code ↗</a></div>
+</article>
+<article>
+<span class="num">02</span>
+<div><h3>Experiment simulator</h3><div class="kicker">A/B testing · Python</div></div>
+<p>Moving a game’s first gate reduced seven-day retention by 0.70 percentage points in a simulation of 90,189 players. Would you keep the change?</p><div class="actions"><a href="https://experiments-sgain.onrender.com" class="demo" aria-label="Try Experiment simulator">Demo ↗</a><a href="https://github.com/saumyadeepgain/ab-test-statistical-analysis-simulator" aria-label="Experiment simulator on GitHub">Code ↗</a></div>
+</article>
+<article>
+<span class="num">03</span>
+<div><h3>Release planning</h3><div class="kicker">Product strategy · Optimization</div></div>
+<p>Compare RICE, ICE and WSJF with an optimizer. Eight example initiatives fit in 24 of the available 25 person-weeks.</p><div class="actions"><a href="https://roadmap-sgain.onrender.com" class="demo" aria-label="Try Release planning">Demo ↗</a><a href="https://github.com/saumyadeepgain/feature-prioritization-engine" aria-label="Release planning on GitHub">Code ↗</a></div>
+</article>
+<article>
+<span class="num">04</span>
+<div><h3>Building energy</h3><div class="kicker">Architecture · Forecasting</div></div>
+<p>On 6,000 simulated hourly readings, yesterday’s demand at the same hour beat both trained models on mean absolute error.</p><div class="actions"><a href="https://github.com/saumyadeepgain/building-energy-forecasting" aria-label="Building energy on GitHub">Code ↗</a></div>
+</article>
+<article>
+<span class="num">05</span>
+<div><h3>Retail segments</h3><div class="kicker">Customer research · Clustering</div></div>
+<p>Group 4,338 customers in UCI Online Retail by purchase history and identify a segment for a win-back experiment.</p><div class="actions"><a href="https://github.com/saumyadeepgain/rfm-customer-segmentation" aria-label="Retail segments on GitHub">Code ↗</a></div>
+</article>
+<article>
+<span class="num">06</span>
+<div><h3>Retrieval evaluation</h3><div class="kicker">AI systems · Search</div></div>
+<p>Trace missed evidence across retrieval and ranking. A BM25 baseline recovered 77.1% of associated documents in the top five on a 30-question sample.</p><div class="actions"><a href="https://github.com/saumyadeepgain/agentic-rag-eval-pipeline" aria-label="Retrieval evaluation on GitHub">Code ↗</a></div>
+</article>
+<article>
+<span class="num">07</span>
+<div><h3>Dialogue emotion</h3><div class="kicker">Language · Evaluation</div></div>
+<p>A confidence threshold raised accuracy on accepted dialogue lines, but covered only 2.45% of the MELD test set. Explore the cost of deferring the rest.</p><div class="actions"><a href="https://github.com/saumyadeepgain/meld-emotion" aria-label="Dialogue emotion on GitHub">Code ↗</a></div>
+</article>
+<article>
+<span class="num">08</span>
+<div><h3>Image captioning</h3><div class="kicker">Vision · Model serving</div></div>
+<p>A decoder cache cut batch time from 1,029 to 208 ms in a CPU benchmark. The benchmark measures speed. Caption quality still needs evaluation.</p><div class="actions"><a href="https://github.com/saumyadeepgain/multimodal-image-captioning" aria-label="Image captioning on GitHub">Code ↗</a></div>
+</article>
+<article>
+<span class="num">09</span>
+<div><h3>Speech feedback</h3><div class="kicker">Audio · Alignment</div></div>
+<p>Locate sounds worth replaying using a transcript and timestamps. A synthetic example shows how pronunciation feedback works.</p><div class="actions"><a href="https://github.com/saumyadeepgain/accent-detection-gop" aria-label="Speech feedback on GitHub">Code ↗</a></div>
+</article>
+<article>
+<span class="num">10</span>
+<div><h3>Face classification</h3><div class="kicker">Vision · Interpretability</div></div>
+<p>Inspect the image regions behind a DenseNet classification with Grad-CAM. This training project includes tests and requires a trained checkpoint for real predictions.</p><div class="actions"><a href="https://github.com/saumyadeepgain/deepfake-detector" aria-label="Face classification on GitHub">Code ↗</a></div>
+</article>
+</div></section>
+</main>
+<footer class="row"><div>Saumyadeep Gain &nbsp; / &nbsp; IIT Kharagpur</div><a href="https://github.com/saumyadeepgain">GitHub ↗</a></footer>
+</body>
+</html>
