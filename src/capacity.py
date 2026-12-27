@@ -5,7 +5,8 @@ Purpose: Models capacity-constrained product roadmapping. Solves knapsack optimi
          cumulative value efficiency frontiers.
 """
 
-from typing import Dict, List, Optional, Tuple
+from decimal import Decimal, ROUND_CEILING
+from typing import Dict, List, Tuple
 import numpy as np
 import pandas as pd
 
@@ -28,9 +29,19 @@ def solve_knapsack_01(
     -------
     Tuple containing (selected_indices, total_optimal_value).
     """
+    if len(weights) != len(values):
+        raise ValueError("Each effort requires a corresponding value")
+    if not np.isfinite(capacity) or capacity < 0 or not isinstance(scale_factor, int) or scale_factor < 1:
+        raise ValueError("Use nonnegative capacity and a positive integer scale factor")
+    if not np.isfinite(values).all() or any(not np.isfinite(w) or w <= 0 for w in weights):
+        raise ValueError("Values must be finite and efforts must be finite and positive")
     n = len(weights)
-    int_capacity = int(round(capacity * scale_factor))
-    int_weights = [int(round(w * scale_factor)) for w in weights]
+    # Conservative buckets keep fractional estimates within the actual budget.
+    int_capacity = int(Decimal(str(capacity)) * scale_factor)
+    int_weights = [
+        int((Decimal(str(w)) * scale_factor).to_integral_value(rounding=ROUND_CEILING))
+        for w in weights
+    ]
 
     dp = np.zeros((n + 1, int_capacity + 1), dtype=float)
 
@@ -66,7 +77,7 @@ def evaluate_capacity_allocation(
     1. RICE Greedy: Execute in order of RICE score
     2. WSJF Greedy: Execute in order of WSJF score
     3. Impact Greedy: Execute in order of raw Impact
-    4. Knapsack Optimal: Exact optimal subset maximizing value within budget
+    4. Knapsack Optimal: Optimal subset on the effort grid
     
     Returns
     -------
@@ -74,7 +85,10 @@ def evaluate_capacity_allocation(
     1. strategy_schedules: Dict of strategy_name -> detailed schedule DataFrame.
     2. summary_metrics: Dict of strategy_name -> summary KPIs (value captured, effort used).
     """
-    work_df = df.copy()
+    if not np.isfinite(capacity_budget) or capacity_budget <= 0:
+        raise ValueError("Capacity budget must be positive")
+    # The optimizer returns positions, even if filtering left non-contiguous labels.
+    work_df = df.reset_index(drop=True).copy()
 
     # Pre-calculate metrics if not present
     if "rice_score" not in work_df.columns:

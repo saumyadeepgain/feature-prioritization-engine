@@ -162,7 +162,13 @@ if missing:
 
 # Ensure numeric types
 for c in ["reach", "impact", "confidence_score", "effort"]:
-    df[c] = pd.to_numeric(df[c], errors="coerce").fillna(1.0)
+    df[c] = pd.to_numeric(df[c], errors="coerce")
+    if df.empty or not np.isfinite(df[c]).all() or (df[c] < 0).any():
+        st.error(f"Enter a finite, nonnegative {c} for every initiative.")
+        st.stop()
+if (df.effort <= 0).any() or (df.confidence_score > 1).any():
+    st.error("Effort must be positive and confidence must be between 0 and 1.")
+    st.stop()
 
 # Calculate scores
 df["rice_score"] = calculate_rice(df["reach"], df["impact"], df["confidence_score"], df["effort"], weights=weights)
@@ -191,7 +197,7 @@ ranked_df = sort_backlog(df, primary_score_col="rice_score")
 # -----------------------------------------------------------------------------
 st.title("🎯 Prioritization Decision Engine")
 st.markdown(
-    "**Transforming subjective product roadmaps into transparent, auditable, and uncertainty-aware scoring models.**"
+    "Compare feature rankings, stress-test your assumptions and plan a quarter within a fixed budget."
 )
 
 # Metric Row
@@ -607,6 +613,7 @@ with tab_capacity:
 
     schedules, summaries = evaluate_capacity_allocation(ranked_df, capacity_budget=capacity_budget)
 
+    st.caption("Value points = 10 × impact × confidence. Ranked plans stop at the first item that does not fit. The optimizer rounds effort up to tenths of a person-week.")
     # Display KPI summary cards
     c1, c2, c3, c4 = st.columns(4)
     for idx, (sname, smetrics) in enumerate(summaries.items()):
@@ -647,8 +654,13 @@ with tab_capacity:
 
     # Detailed shippable schedule
     st.markdown("---")
-    st.subheader(f"Shippable Initiatives Under RICE Priority ({capacity_budget:.0f}w Budget)")
-    rice_sched = schedules["RICE Priority"]
+    st.subheader("Review the proposed roadmap")
+    strategy = st.selectbox("Planning method", list(schedules))
+    rice_sched = schedules[strategy].copy()
+    rice_sched["rank"] = range(1, len(rice_sched) + 1)
+    st.download_button("Download selected initiatives", rice_sched.loc[rice_sched["committed"],
+                       ["feature_id", "title", "effort", "value"]].to_csv(index=False),
+                       "roadmap.csv", "text/csv")
     st.dataframe(
         rice_sched[[
             "rank", "feature_id", "title", "effort", "cum_effort", "value", "cum_value", "committed"
