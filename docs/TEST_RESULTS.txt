@@ -1,0 +1,14 @@
+test_deferral_explains_prerequisite_capacity_and_exclusion (test_release_constraints.ReleaseConstraintTests.test_deferral_explains_prerequisite_capacity_and_exclusion) ... ok
+test_high_effort_guard_is_simultaneously_feasible (test_release_constraints.ReleaseConstraintTests.test_high_effort_guard_is_simultaneously_feasible) ... ok
+test_invalid_constraints_rejected (test_release_constraints.ReleaseConstraintTests.test_invalid_constraints_rejected) ... ok
+test_original_unconstrained_knapsack_and_exact_decimal (test_release_constraints.ReleaseConstraintTests.test_original_unconstrained_knapsack_and_exact_decimal) ... ok
+test_random_small_cases_equal_independent_enumeration (test_release_constraints.ReleaseConstraintTests.test_random_small_cases_equal_independent_enumeration) ... ok
+test_requires_transitive_and_mandatory_closure (test_release_constraints.ReleaseConstraintTests.test_requires_transitive_and_mandatory_closure) ... ok
+test_tie_deterministic_and_uses_less_effort (test_release_constraints.ReleaseConstraintTests.test_tie_deterministic_and_uses_less_effort) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.038s
+
+OK
+Repeat report byte-identical.
+Repeat static review byte-identical.
