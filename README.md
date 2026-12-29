@@ -1,5 +1,9 @@
 # Feature prioritization under a capacity constraint
 
+**[Project Studio](studio/README.md)** · [Download the six-demo HTML](web/studio.html) · [Source and tests](studio/web/)
+
+The portfolio now includes Sitefold for drawing approvals, DeliveryIQ for order prioritisation and Hisaab for shared expense reconciliation. The original prioritisation application below is still available.
+
 [Open Cartscope](https://saumyadeep-gain.onrender.com/cartscope.html#roadmap) · [Launch Python dashboard](https://roadmap-sgain.onrender.com) · [Project portfolio](https://saumyadeep-gain.onrender.com/)
 
 The companion [Cartscope workspace](https://saumyadeep-gain.onrender.com/cartscope.html) connects an e-commerce funnel to an experiment and a release plan. It runs in the browser with a simulated shop or a local CSV. See [the store walkthrough](CARTSCOPE.md) for GA4 export, assumptions and tests.

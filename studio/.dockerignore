@@ -1,0 +1,4 @@
+raw/
+.git/
+__pycache__/
+.venv/
