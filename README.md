@@ -1,5 +1,7 @@
 # Feature prioritization under a capacity constraint
 
+[Open Project Studio](https://saumyadeep-gain.onrender.com/studio.html) · [Six demos and source](studio/README.md) · [Open OfferLab](https://saumyadeep-gain.onrender.com/offerlab.html)
+
 [Open Cartscope](https://saumyadeep-gain.onrender.com/cartscope.html#roadmap) · [Launch Python dashboard](https://roadmap-sgain.onrender.com) · [Project portfolio](https://saumyadeep-gain.onrender.com/)
 
 The companion [Cartscope workspace](https://saumyadeep-gain.onrender.com/cartscope.html) connects an e-commerce funnel to an experiment and a release plan. It runs in the browser with a simulated shop or a local CSV. See [the store walkthrough](CARTSCOPE.md) for GA4 export, assumptions and tests.
@@ -56,3 +58,7 @@ Run `python -m pytest -q` for scoring and capacity tests. The [notebook](noteboo
 ## Constraint-aware release review
 
 [Decision evidence](docs/RELEASE_CONSTRAINTS_CASE.md) and [generated offline review](web/release-review.html) compare the nominal plan against a high-effort guard, prerequisites, mandatory features and exclusions. In the existing ten-item illustrative backlog, the nominal 119 points / 24 likely weeks reaches 37.3 high-estimate weeks; the guarded solution selects 91 planning points within 24.8 high-estimate weeks against a 25-week limit. These are hypothetical planning inputs, not measured value or delivery forecasts. Seven new test groups include independent enumeration of 120 generated small cases. Regenerate locally using the documented commands. This review is distinct from the live capacity dashboard.
+
+## Refresh the public demos
+
+Run `python scripts/publish_demos.py ../rfm-customer-segmentation` from this directory with the [OfferLab source repository](https://github.com/saumyadeepgain/rfm-customer-segmentation/tree/main/offerlab) checked out alongside this repository. The script verifies the public Studio data, adds a portfolio link to the hosted copy of OfferLab and writes both static pages to `web/`. The original OfferLab release used commit `74d365bf876cf18d848af928d826de0854613a85`. Only the public HTML belongs in the static site.

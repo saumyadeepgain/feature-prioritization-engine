@@ -1,0 +1,8 @@
+raw/
+.venv/
+__pycache__/
+*.pyc
+reports/cases.json
+reports/*holdout.csv
+Project_Studio.html
+Studio_Public.html
