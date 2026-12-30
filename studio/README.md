@@ -62,6 +62,19 @@ Use olist, energy or rag instead of all to download just one group. The original
 This is a review build. Before publishing, check data redistribution rights, clear sample user history, add authentication, access controls and server-side persistence for shared deployments, and rerun tests on the target browser. The supplied API is for localhost. 
 
 
+### Public-only container (review build)
+
+The Dockerfile assembles **Studio_Public.html** with `python build.py --public`, verifies the embedded aggregate-only payload, and copies only the generated HTML as `/site/index.html` into the final non-root image. The build context and COPY instructions allowlist exact inputs: neither the full private HTML, holdout CSV, API, research outputs, source directories outside those inputs, nor raw data enter the final image. This is a static preview, not the private local scoring API.
+
+Optional local container commands from `studio/`:
+
+~~~sh
+docker build -t studio-public .
+docker run --rm -p 127.0.0.1:8000:8000 studio-public
+~~~
+
+Open `http://127.0.0.1:8000/`. This binds the host port to loopback only; no credentials or production services are configured. The private API remains a separate local workflow below. Do not publish the full local HTML or API without the data-rights, privacy and access-control review described above. A container image build requires a Docker-capable environment; source assembly and browser checks do not themselves establish that an image has been built or deployed.
+
 ## Local tests and API
 
 After training on source data, run the full set of checks from this folder.

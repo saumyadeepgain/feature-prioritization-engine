@@ -1,4 +1,31 @@
-raw/
-.git/
-__pycache__/
-.venv/
+# Allowlist inputs to the public-only builder. Private reports/API never enter
+# the Docker context, even if this directory was populated by a local rerun.
+*
+!Dockerfile
+!.dockerignore
+!build.py
+!verify_public.py
+!reports/
+reports/*
+!reports/model.json
+!reports/energy.json
+!reports/delivery.json
+!reports/retention.json
+!reports/retrieval.json
+!reports/queue.json
+!examples/
+examples/*
+!examples/meter.csv
+!web/
+web/*
+!web/app.css
+!web/meter.js
+!web/analysis.js
+!web/base.js
+!web/overview.js
+!web/site.js
+!web/delivery.js
+!web/energy.js
+!web/cart.js
+!web/split.js
+!web/help.js
