@@ -2,7 +2,7 @@
 const studyDetails=[
  ['Construction','What has to be approved before installation?','Issue a drawing revision and see which deliveries and site tasks reopen.','10 sample packages','Prototype'],
  ['Operations','Which orders should a team review first?','Compare two classifiers and choose how much capacity to spend on intervention.','18,603 test orders','Backtest'],
- ['Energy','When does a simple forecast win?','Switch meters to find the two sites where repeating the last reading worked better.','40 buildings','Backtest'],
+ ['Energy','When does a simple forecast win?','Switch meters to find the two meter series where repeating the last reading worked better.','40 meter series','Backtest'],
  ['Product','Is this checkout test feasible?','Compare devices, size an experiment and budget a feature release.','15,000 simulated visitors','Simulation'],
  ['Fintech','Who owes what after a shared expense?','Split an uneven bill, correct a charge and audit each transfer to the last paisa.','499 settlement cases','Prototype'],
  ['Search','Which sources does retrieval miss?','Vary the cutoff, compare rankings and inspect the missed evidence for one query.','30 questions','Benchmark']

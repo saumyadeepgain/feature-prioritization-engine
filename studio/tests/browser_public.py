@@ -14,7 +14,7 @@ PAGE = ROOT / "Studio_Public.html"
 PROJECTS = {
     "site": ["Review board", "Schedule", "Assistant", "Activity"],
     "delivery": ["Review queue", "Score an order", "Model checks"],
-    "meter": ["Forecast", "All buildings", "Import meter"],
+    "meter": ["Forecast", "All meters", "Import meter"],
     "cart": ["Conversion", "Experiment", "Roadmap", "Retention"],
     "split": ["Spending", "Settle up", "Ledger"],
     "rag": ["Comparison", "Query audit"],

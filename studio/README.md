@@ -14,7 +14,7 @@
 ## What the evidence supports
 
 - Of 18,603 delivered orders held out in time, the highest-ranked 1,861 contain 134 late deliveries. Inspect the June to August fall in lift before deciding what to automate.
-- Across 40 buildings, gradient boosting led at 38. The previous hour won at two. Use the All buildings tab to inspect those exceptions.
+- Across 40 meter series, gradient boosting led at 38. The previous hour won at two. Use the All meters tab to inspect those exceptions.
 - A simulated checkout hypothesis needs 4,273 users per arm. Its 5,598 eligible mobile cart users fall short by 2,948. No campaign outcome has been assumed.
 - Sitefold and Hisaab are interactive prototypes. Local storage depends on the browser. Only use fictitious tasks and expenses. [Pilot and acceptance plan](docs/REVIEW.md) · [Data sources and limits](docs/SOURCES.md)
 
@@ -93,3 +93,5 @@ Visit http://127.0.0.1:8000/docs. Try POST /score with [an example basket](examp
 The aggregate-only edition was exercised in a real Chromium 158 rendering engine offline at 1440×1000 and 390×844. Every 19-subview route, six method dialogs, visible active mobile navigation, legal retrieval filter and capacity-summary download passed. The private local version was separately tested for the full workflow checklist, imports, local storage and exports. The fixed domain handler no longer attempts to set `Document.domain`; keyboard navigation and dialog naming were corrected. The full final cross-interface run had 26 passing grouped checks, no uncaught page errors and no external requests. This is not a deployed-production or accessibility-certification result.
 
 Optional reproduction after `python build.py --public`: install Playwright separately, then `python tests/browser_public.py` with a trusted Chromium (set `CHROMIUM_PATH` when using an existing browser). No private row data has been added to the public build.
+
+Research and data boundary: the published Studio is aggregate-only. The Olist-derived study is intended for noncommercial educational analysis under the source's stated CC BY-NC-SA 4.0 terms; confirm applicable attribution and share-alike obligations before expanded sharing. Do not commercialize this dataset-derived demo or publish private rows. The historical energy study covers 40 meter series, not independently established distinct physical buildings.

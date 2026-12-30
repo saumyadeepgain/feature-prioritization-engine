@@ -2,10 +2,10 @@
 let siteIdx=0,method='boost',meterResult=null,tariff=8,share=10;
 const methods=['previous','yesterday','weekly','boost'],mNames=['Last hour','Yesterday','Last week','Boosting'];
 function meterPage(){
- let a=DB.energy,t=a.sites[siteIdx],j=methods.indexOf(method),nav=tabs('Forecast','All buildings','Import meter'),
+ let a=DB.energy,t=a.sites[siteIdx],j=methods.indexOf(method),nav=tabs('Forecast','All meters','Import meter'),
  acts=tools(btn('Sample CSV',"download('meter.csv',DB.sampleMeter)"),btn('Import CSV',"pickMeter()",'primary'));
  let selected=a.metrics[method],delta=1-selected.mae/a.metrics.previous.mae;
- let kpis=stats([['Buildings',a.meters,'Genome 1 · subset'],['Forecasts',n(a.n),'Held-out hours'],['Pooled MAE',selected.mae.toFixed(3),mNames[j]],[delta<0?'Error increase':'Error reduction',pct(Math.abs(delta)),'vs last hour',delta<0?'warn':delta>0?'good':'']]);
+ let kpis=stats([['Meter series',a.meters,'Genome 1 · subset'],['Forecasts',n(a.n),'Held-out hours'],['Pooled MAE',selected.mae.toFixed(3),mNames[j]],[delta<0?'Error increase':'Error reduction',pct(Math.abs(delta)),'vs last hour',delta<0?'warn':delta>0?'good':'']]);
  let body=tab===1?stats(methods.map((k,i)=>[mNames[i],a.metrics[k].mae.toFixed(3),'Pooled hourly MAE'])):kpis;
  if(tab===0){
  let best=methods.reduce((x,y)=>t.metrics[x].mae<=t.metrics[y].mae?x:y);
