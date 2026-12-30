@@ -1,0 +1,29 @@
+name: Portfolio review evidence checks
+on:
+  push:
+    branches: ['main', 'portfolio/full-audit-2026-12-30', 'portfolio/refinement-2026-12-30', 'portfolio/release-2026-12-30']
+  pull_request:
+    branches: ['main']
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test browser analysis
+        run: node --test web-tests/analysis.test.js
+      - name: Test constraint-aware solver
+        run: python -m unittest discover -s tests -p test_release_constraints.py -v

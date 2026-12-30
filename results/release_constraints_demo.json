@@ -1,0 +1,117 @@
+{
+  "assumptions": [
+    "Role-based permissions (F09) is treated as a mandatory governance gate for this hypothetical quarter.",
+    "SSO (F05), collaboration (F04), and workflow integrations (F08) require the hypothetical permissions gate.",
+    "The AI assistant (F06) requires the core UX palette (F03) as a fictional product-framework dependency.",
+    "The same specialist team can staff either F04 or F06 this quarter, not both.",
+    "High effort uses the existing effort_max estimate, not a percentile and not a measured overrun.",
+    "These are explicitly editable planning assumptions, not verified technical dependencies or customer evidence."
+  ],
+  "features": 10,
+  "objective": "10 * impact * confidence_score, identical to existing capacity default",
+  "scenarios": {
+    "constrained_high_guard": {
+      "deferred": {
+        "F03": [
+          "Adding closure exceeds high by 5.3"
+        ],
+        "F04": [
+          "Adding closure exceeds high by 11.8"
+        ],
+        "F06": [
+          "Requires unselected: F03",
+          "Adding closure exceeds high by 14.3"
+        ],
+        "F08": [
+          "Adding closure exceeds high by 4.3"
+        ],
+        "F10": [
+          "Adding closure exceeds high by 2.3"
+        ]
+      },
+      "diagnostics": [],
+      "effort": {
+        "high": "24.8",
+        "likely": "16.0"
+      },
+      "feasible": true,
+      "high_effort_if_selected": "24.8",
+      "plan_budgets": {
+        "high": "25",
+        "likely": "25"
+      },
+      "selected": [
+        "F01",
+        "F02",
+        "F05",
+        "F07",
+        "F09"
+      ],
+      "states_visited": 113,
+      "value": "91.00"
+    },
+    "constrained_likely": {
+      "deferred": {
+        "F04": [
+          "Adding closure exceeds likely by 7.0"
+        ],
+        "F06": [
+          "Adding closure exceeds likely by 4.0"
+        ]
+      },
+      "diagnostics": [],
+      "effort": {
+        "likely": "24.0"
+      },
+      "feasible": true,
+      "high_effort_if_selected": "37.3",
+      "plan_budgets": {
+        "likely": "25"
+      },
+      "selected": [
+        "F01",
+        "F02",
+        "F03",
+        "F05",
+        "F07",
+        "F08",
+        "F09",
+        "F10"
+      ],
+      "states_visited": 172,
+      "value": "119.00"
+    },
+    "unconstrained_likely": {
+      "deferred": {
+        "F04": [
+          "Adding closure exceeds likely by 7.0"
+        ],
+        "F06": [
+          "Adding closure exceeds likely by 4.0"
+        ]
+      },
+      "diagnostics": [],
+      "effort": {
+        "likely": "24.0"
+      },
+      "feasible": true,
+      "high_effort_if_selected": "37.3",
+      "plan_budgets": {
+        "likely": "25"
+      },
+      "selected": [
+        "F01",
+        "F02",
+        "F03",
+        "F05",
+        "F07",
+        "F08",
+        "F09",
+        "F10"
+      ],
+      "states_visited": 314,
+      "value": "119.00"
+    }
+  },
+  "scope": "Illustrative planning scenarios only"
+}

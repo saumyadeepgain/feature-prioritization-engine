@@ -52,3 +52,7 @@ For a custom backlog, copy the sample CSV schema, keep feature IDs unique, use p
 | Which estimates can distort the ranking? | [Estimate stress tests](src/gaming.py) |
 
 Run `python -m pytest -q` for scoring and capacity tests. The [notebook](notebooks/analysis_walkthrough.ipynb) provides a longer walkthrough. The [funnel study](https://github.com/saumyadeepgain/funnel-retention-analysis) and [experiment simulator](https://github.com/saumyadeepgain/ab-test-statistical-analysis-simulator) illustrate how to identify and test a checkout opportunity.
+
+## Constraint-aware release review
+
+[Decision evidence](docs/RELEASE_CONSTRAINTS_CASE.md) and [generated offline review](web/release-review.html) compare the nominal plan against a high-effort guard, prerequisites, mandatory features and exclusions. In the existing ten-item illustrative backlog, the nominal 119 points / 24 likely weeks reaches 37.3 high-estimate weeks; the guarded solution selects 91 planning points within 24.8 high-estimate weeks against a 25-week limit. These are hypothetical planning inputs, not measured value or delivery forecasts. Seven new test groups include independent enumeration of 120 generated small cases. Regenerate locally using the documented commands. This review is distinct from the live capacity dashboard.

@@ -25,57 +25,59 @@
 </div></section>
 <section id="work">
 <div class="row"><h2>Project index</h2><span class="kicker">01 — 10</span></div>
-<p>Start with a live demo or open a repository for the data, code and limitations. Cartscope and Meterdesk open directly. The three Python demos can take a minute or two to wake up.</p>
+<p>Start with a browser demo or open a repository for the data, code and limitations. Cartscope and Meterdesk use simulated examples and run directly in your browser. Hosted Python demos may take time to start; if one is unavailable, use the corresponding Cartscope view instead.</p>
+<div class="actions" aria-label="Browser alternatives to hosted demos"><a class="demo" href="cartscope.html#funnel">Funnel in browser ↗</a><a class="demo" href="cartscope.html#experiment">Experiment in browser ↗</a><a class="demo" href="cartscope.html#roadmap">Roadmap in browser ↗</a></div>
+<p>Explore <a href="release-review.html">constraint-aware release evidence</a> in your browser; the hypothetical backlog shows how high-effort estimates and dependencies change the plan. Additional source reviews: <a href="https://github.com/saumyadeepgain/rfm-customer-segmentation">OfferLab and RFM</a> · <a href="https://github.com/saumyadeepgain/building-energy-forecasting/tree/main/benchmark">Historical meter benchmark</a> · <a href="https://github.com/saumyadeepgain/agentic-rag-eval-pipeline">Retrieval audit</a>. Repository source reviews are distinct from hosted applications.</p>
 <div id="projects">
 <article>
 <span class="num">01</span>
 <div><h3>Checkout drop-off</h3><div class="kicker">Product analytics · SQL</div></div>
-<p>Among 15,000 simulated visitors, mobile and desktop cart rates were close. The gap opened when shoppers started checkout.</p><div class="actions"><a href="https://funnel-sgain.onrender.com" class="demo" aria-label="Try Checkout drop-off">Demo ↗</a><a href="https://github.com/saumyadeepgain/funnel-retention-analysis" aria-label="Checkout drop-off on GitHub">Code ↗</a></div>
+<p>Among 15,000 simulated visitors, 41.4% of mobile cart users started checkout versus 68.1% on desktop. The simulation identifies a testable bottleneck, not a proven cause.</p><div class="actions"><a href="https://funnel-sgain.onrender.com" class="demo" aria-label="Try Checkout drop-off">Demo ↗</a><a href="https://github.com/saumyadeepgain/funnel-retention-analysis" aria-label="Checkout drop-off on GitHub">Code ↗</a></div>
 </article>
 <article>
 <span class="num">02</span>
 <div><h3>Experiment simulator</h3><div class="kicker">A/B testing · Python</div></div>
-<p>Moving a game’s first gate reduced seven-day retention by 0.70 percentage points in a simulation of 90,189 players. Would you keep the change?</p><div class="actions"><a href="https://experiments-sgain.onrender.com" class="demo" aria-label="Try Experiment simulator">Demo ↗</a><a href="https://github.com/saumyadeepgain/ab-test-statistical-analysis-simulator" aria-label="Experiment simulator on GitHub">Code ↗</a></div>
+<p>In a synthetic 90,189-player A/B example, day-seven retention was 0.70 percentage points lower in the later-gate group. Inspect allocation and uncertainty before recommending a real test.</p><div class="actions"><a href="https://experiments-sgain.onrender.com" class="demo" aria-label="Try Experiment simulator">Demo ↗</a><a href="https://github.com/saumyadeepgain/ab-test-statistical-analysis-simulator" aria-label="Experiment simulator on GitHub">Code ↗</a></div>
 </article>
 <article>
 <span class="num">03</span>
 <div><h3>Release planning</h3><div class="kicker">Product strategy · Optimization</div></div>
-<p>Compare RICE, ICE and WSJF with an optimizer. Eight example initiatives fit in 24 of the available 25 person-weeks.</p><div class="actions"><a href="https://roadmap-sgain.onrender.com" class="demo" aria-label="Try Release planning">Demo ↗</a><a href="https://github.com/saumyadeepgain/feature-prioritization-engine" aria-label="Release planning on GitHub">Code ↗</a></div>
+<p>Compare RICE, ICE and WSJF on an illustrative backlog: eight items fit in 24 of 25 person-weeks. Scores are planning assumptions, not delivery or revenue outcomes.</p><div class="actions"><a href="https://roadmap-sgain.onrender.com" class="demo" aria-label="Try Release planning">Demo ↗</a><a href="https://github.com/saumyadeepgain/feature-prioritization-engine" aria-label="Release planning on GitHub">Code ↗</a></div>
 </article>
 <article>
 <span class="num">04</span>
 <div><h3>Building energy</h3><div class="kicker">Architecture · Forecasting</div></div>
-<p>On 6,000 simulated hourly readings, yesterday’s demand at the same hour beat both trained models on mean absolute error.</p><div class="actions"><a href="https://meterdesk-sgain.onrender.com" class="demo" aria-label="Try Meterdesk">Meterdesk ↗</a><a href="https://github.com/saumyadeepgain/building-energy-forecasting" aria-label="Building energy on GitHub">Code ↗</a></div>
+<p>On 6,000 simulated hours, same-hour yesterday gave the lowest MAE (0.496 kW). The separate historical benchmark compares trained forecasts on held-out meter readings; neither establishes energy savings.</p><div class="actions"><a href="https://meterdesk-sgain.onrender.com" class="demo" aria-label="Try Meterdesk">Meterdesk ↗</a><a href="https://github.com/saumyadeepgain/building-energy-forecasting" aria-label="Building energy on GitHub">Code ↗</a></div>
 </article>
 <article>
 <span class="num">05</span>
 <div><h3>Retail segments</h3><div class="kicker">Customer research · Clustering</div></div>
-<p>Group 4,338 customers in UCI Online Retail by purchase history and identify a segment for a win-back experiment.</p><div class="actions"><a href="https://github.com/saumyadeepgain/rfm-customer-segmentation" aria-label="Retail segments on GitHub">Code ↗</a></div>
+<p>RFM grouped 4,338 historical UCI Online Retail customers by purchase history. Use the profiles to propose a randomized win-back test; no campaign uplift was measured.</p><div class="actions"><a href="https://github.com/saumyadeepgain/rfm-customer-segmentation" aria-label="Retail segments on GitHub">Code ↗</a></div>
 </article>
 <article>
 <span class="num">06</span>
 <div><h3>Retrieval evaluation</h3><div class="kicker">AI systems · Search</div></div>
-<p>Trace missed evidence across retrieval and ranking. A BM25 baseline recovered 77.1% of associated documents in the top five on a 30-question sample.</p><div class="actions"><a href="https://github.com/saumyadeepgain/agentic-rag-eval-pipeline" aria-label="Retrieval evaluation on GitHub">Code ↗</a></div>
+<p>On 30 questions with 89 associated document IDs, BM25 averaged 77.1% Recall@5. This measures source retrieval, not generated-answer accuracy.</p><div class="actions"><a href="https://github.com/saumyadeepgain/agentic-rag-eval-pipeline" aria-label="Retrieval evaluation on GitHub">Code ↗</a></div>
 </article>
 <article>
 <span class="num">07</span>
 <div><h3>Dialogue emotion</h3><div class="kicker">Language · Evaluation</div></div>
-<p>A confidence threshold raised accuracy on accepted dialogue lines, but covered only 2.45% of the MELD test set. Explore the cost of deferring the rest.</p><div class="actions"><a href="https://github.com/saumyadeepgain/meld-emotion" aria-label="Dialogue emotion on GitHub">Code ↗</a></div>
+<p>A historical exploratory threshold sweep accepted 64 of 2,610 annotated MELD utterances (2.45% coverage), with 61/64 correct. Cutoffs were explored on test labels; this is descriptive, not prospective validation.</p><div class="actions"><a href="https://github.com/saumyadeepgain/meld-emotion" aria-label="Dialogue emotion on GitHub">Code ↗</a></div>
 </article>
 <article>
 <span class="num">08</span>
 <div><h3>Image captioning</h3><div class="kicker">Vision · Model serving</div></div>
-<p>A decoder cache cut batch time from 1,029 to 208 ms in a CPU benchmark. The benchmark measures speed. Caption quality still needs evaluation.</p><div class="actions"><a href="https://github.com/saumyadeepgain/multimodal-image-captioning" aria-label="Image captioning on GitHub">Code ↗</a></div>
+<p>In a saved CPU benchmark, decoder caching cut a 16-image batch from 1,029 to 208 ms with identical output tokens. A trained Flickr8k checkpoint and held-out caption scores are still outstanding.</p><div class="actions"><a href="https://github.com/saumyadeepgain/multimodal-image-captioning" aria-label="Image captioning on GitHub">Code ↗</a></div>
 </article>
 <article>
 <span class="num">09</span>
 <div><h3>Speech feedback</h3><div class="kicker">Audio · Alignment</div></div>
-<p>Locate sounds worth replaying using a transcript and timestamps. A synthetic example shows how pronunciation feedback works.</p><div class="actions"><a href="https://github.com/saumyadeepgain/accent-detection-gop" aria-label="Speech feedback on GitHub">Code ↗</a></div>
+<p>Synthetic transcript-and-timestamp feedback illustrates replay intervals and phone scores. Real-speech validation is pending; scores cannot establish origin, first language or proficiency.</p><div class="actions"><a href="https://github.com/saumyadeepgain/accent-detection-gop" aria-label="Speech feedback on GitHub">Code ↗</a></div>
 </article>
 <article>
 <span class="num">10</span>
 <div><h3>Face classification</h3><div class="kicker">Vision · Interpretability</div></div>
-<p>Inspect the image regions behind a DenseNet classification with Grad-CAM. This training project includes tests and requires a trained checkpoint for real predictions.</p><div class="actions"><a href="https://github.com/saumyadeepgain/deepfake-detector" aria-label="Face classification on GitHub">Code ↗</a></div>
+<p>Training and Grad-CAM code are available; CPU tests use random weights/synthetic inputs. A trained checkpoint and held-out results are needed for real predictions; heatmaps cannot authenticate images.</p><div class="actions"><a href="https://github.com/saumyadeepgain/deepfake-detector" aria-label="Face classification on GitHub">Code ↗</a></div>
 </article>
 </div></section>
 </main>

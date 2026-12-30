@@ -112,7 +112,7 @@ with st.sidebar:
     st.markdown("---")
     st.subheader("📁 Backlog Source")
     if os.getenv("PUBLIC_DEMO") == "1":
-        st.caption("Explore ten sample initiatives. For private backlogs, run the app locally.")
+        st.caption("Explore ten hypothetical sample initiatives. For private backlogs, run the app locally.")
         preset_choice = "Sample"
     else:
         preset_choice = st.selectbox(
@@ -202,7 +202,7 @@ ranked_df = sort_backlog(df, primary_score_col="rice_score")
 # -----------------------------------------------------------------------------
 st.title("🎯 Prioritization Decision Engine")
 st.markdown(
-    "Compare feature rankings, stress-test your assumptions and plan a quarter within a fixed budget."
+    "Compare feature rankings, stress-test your assumptions and plan a quarter within a fixed budget. Sample inputs illustrate a hypothetical planning exercise; they are not verified customer outcomes."
 )
 
 # Metric Row
@@ -613,12 +613,12 @@ with tab_capacity:
     st.subheader("Quarterly Capacity Planning & Portfolio Efficiency Frontier")
     st.markdown(
         f"Real prioritization operates under a strict budget constraint. With a quarterly budget of **{capacity_budget:.0f} person-weeks**, "
-        "how much customer value does each prioritization strategy capture before capacity runs out?"
+        "how many modeled value points would each prioritization strategy select before capacity runs out?"
     )
 
     schedules, summaries = evaluate_capacity_allocation(ranked_df, capacity_budget=capacity_budget)
 
-    st.caption("Value points = 10 × impact × confidence. Ranked plans stop at the first item that does not fit. The optimizer rounds effort up to tenths of a person-week.")
+    st.caption("Value points are planning estimates, not delivered impact. Selected does not mean shipped. Value points = 10 × impact × confidence. Ranked plans stop at the first item that does not fit. The optimizer rounds effort up to tenths of a person-week.")
     # Display KPI summary cards
     c1, c2, c3, c4 = st.columns(4)
     for idx, (sname, smetrics) in enumerate(summaries.items()):
@@ -626,7 +626,7 @@ with tab_capacity:
         col.metric(
             sname,
             f"{smetrics['total_value_captured']:.1f} Value Pts",
-            f"{smetrics['features_shipped']} Shipped ({smetrics['effort_utilized']}w used)",
+            f"{smetrics['features_shipped']} Selected ({smetrics['effort_utilized']}w used)",
         )
 
     # Plot frontier
@@ -651,7 +651,7 @@ with tab_capacity:
     fig_front.update_layout(
         title="Portfolio Efficiency Frontier: Cumulative Value vs Cumulative Effort Spent",
         xaxis_title="Cumulative Engineering Effort (Person-Weeks)",
-        yaxis_title="Cumulative Value Captured (Impact × Confidence Points)",
+        yaxis_title="Cumulative Modeled Value (Impact × Confidence Points)",
         height=480,
         template="plotly_white",
     )
