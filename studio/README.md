@@ -74,3 +74,9 @@ python -m uvicorn api:app --host 127.0.0.1 --port 8000
 ~~~
 
 Visit http://127.0.0.1:8000/docs. Try POST /score with [an example basket](examples/scoring.json). POST /rank accepts up to 250 baskets. The ranking is a research example with no production SLA. Changes to the local board and ledger are browser-only.
+
+## Actual browser QA (30 December 2026)
+
+The aggregate-only edition was exercised in a real Chromium 158 rendering engine offline at 1440×1000 and 390×844. Every 19-subview route, six method dialogs, visible active mobile navigation, legal retrieval filter and capacity-summary download passed. The private local version was separately tested for the full workflow checklist, imports, local storage and exports. The fixed domain handler no longer attempts to set `Document.domain`; keyboard navigation and dialog naming were corrected. The full final cross-interface run had 26 passing grouped checks, no uncaught page errors and no external requests. This is not a deployed-production or accessibility-certification result.
+
+Optional reproduction after `python build.py --public`: install Playwright separately, then `python tests/browser_public.py` with a trusted Chromium (set `CHROMIUM_PATH` when using an existing browser). No private row data has been added to the public build.

@@ -27,7 +27,7 @@ form=(fields,fn,title='Save')=>`<form onsubmit="submitForm(event,${e(fn)})"><div
 grid=(x,y)=>`<div class="grid"><div>${x}</div><div>${y}</div></div>`,
 tools=(...v)=>`<div class="tools">${v.join('')}</div>`;
 function submitForm(ev,fn){ev.preventDefault();let f=ev.target;try{let d=Object.fromEntries(new FormData(f));Object.keys(d).forEach(k=>d[k]=d[k].trim());fn(d,f)}catch(err){f.querySelector('.error').textContent=err.message}}
-function modal(t,s){$('dialog').innerHTML=`<div class="row"><h2>${e(t)}</h2>${btn('Close',"$('dialog').close()")}</div>`+s;$('dialog').showModal()}
+function modal(t,s){$('dialog').innerHTML=`<div class="row"><h2 id="dialog-title">${e(t)}</h2>${btn('Close',"$('dialog').close()")}</div>`+s;$('dialog').showModal()}
 let timer;function toast(s){$('msg').textContent=s;$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,4000)}
 function loadState(key,seed){try{return JSON.parse(localStorage.getItem('sg.v1.'+key))||seed()}catch{return seed()}}
 function save(key,val){try{localStorage.setItem('sg.v1.'+key,JSON.stringify(val))}catch{toast('Storage unavailable. Changes last for this session only.')}}
@@ -35,18 +35,26 @@ function csv(name,rows){let s=rows.map(r=>r.map(v=>'"'+(typeof v=='string'&&/^\s
 function download(name,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:name.endsWith('.csv')?'text/csv':'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function pick(fn){let a=document.createElement('input');a.type='file';a.accept='.csv';a.onchange=async()=>{try{let f=a.files[0];if(!f)return;if(f.size>3000000)throw Error('Choose a CSV below 3 MB.');fn(await f.text());draw()}catch(err){toast(err.message)}};a.click()}
 let tab=0,docInfo;function tabs(...items){if(tab>=items.length)tab=0;return '<div class="tabs">'+items.map((v,i)=>btn(v,`go(${i})`,i==tab?'active':'').replace('<button ', '<button aria-pressed="'+(i===tab)+'" ')).join('')+'</div>'}
-function go(t){tab=t;draw()}
+function go(t){tab=t;draw();$('root').querySelector?.('.tabs button.active')?.focus?.({preventScroll:true})}
 function info(){modal(docInfo[1]+' · method','<div class="help">'+HELP[docInfo[0]]+'</div>')}
 function draw(){
+ const focused=document.activeElement,restoreSelect=focused?.tagName==='SELECT'&&$('root').contains?.(focused)?focused.name:null;
  $('dialog').close();let i=projects.findIndex(p=>p[0]===location.hash.slice(1));if(i<0)i=-1;
  docInfo=projects[i];
  $('nav').innerHTML=projects.map(([k,t],j)=>`<a href="#${k}" ${i===j?'aria-current="page"':''} class="${i==j?'active':''}">${icon(j)}${t}</a>`).join('');
+ const navEl=$('nav'),currentLink=navEl.querySelector?.('[aria-current="page"]');
+ if(currentLink&&navEl.scrollWidth>navEl.clientWidth){
+  const a=currentLink.getBoundingClientRect(),n=navEl.getBoundingClientRect();
+  if(a.right>n.right)navEl.scrollLeft+=a.right-n.right+6;
+  else if(a.left<n.left)navEl.scrollLeft+=a.left-n.left-6;
+ }
  if(i===-1){overview();return}
  let [key,name,sub,cat]=projects[i];let [nav,actions,page]=[sitePage,deliveryPage,meterPage,cartPage,splitPage,ragPage][i]();
  $('root').className='page-'+key;
  document.title=name+' · Saumyadeep Gain';
  $('root').innerHTML=`<header><span><a class="crumb" href="#overview">Project studio</a> &nbsp; / &nbsp; <b>${cat}</b></span>${btn('How it works','info()','plain')}</header>
- <div class="headline"><div><h1>${name}</h1><p class="lead">${sub}</p></div>${actions}</div>${nav}${page}`;
+ <div class="headline"><div><h1 tabindex="-1">${name}</h1><p class="lead">${sub}</p></div>${actions}</div>${nav}${page}`;
+ if(restoreSelect)Array.from($('root').querySelectorAll?.('select')||[]).find(el=>el.name===restoreSelect)?.focus?.({preventScroll:true});
 }
 window.addEventListener('hashchange',()=>{tab=0;draw();window.scrollTo(0,0);$('root').querySelector?.('h1')?.focus?.({preventScroll:true})});
 function chart(rows,labels,colours=['#087562','#e38753']){

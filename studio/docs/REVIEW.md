@@ -2,7 +2,7 @@
 
 ## Prototype acceptance checks
 
-These are manual checks for the target browser. The test logs separately cover generated views and calculation logic. Real-browser visual testing was unavailable during this build.
+These are the acceptance checks for the target browser. On 30 December 2026, an actual Chromium 158 headless browser tested the local private and public HTML using network-blocked contexts at 1440 × 1000 and 390 × 844. All 19 subviews, six method dialogs, the functional workflows below, keyboard focus, downloads, imports, and persistence passed. Fixes: Retrieval Lab domain selection no longer collides with Document.domain; route/subtab focus and named dialogs work; active mobile nav items remain visible. No external requests or uncaught JS errors in the final suite. This is not a live deployment or complete accessibility certification.
 
 | Area | Action | Expected result |
 |---|---|---|

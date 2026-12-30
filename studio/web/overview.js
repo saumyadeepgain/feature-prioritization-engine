@@ -20,7 +20,7 @@ function overview(){
  }).join('');
  root.innerHTML=`<header><b>Portfolio &nbsp; / &nbsp; Selected work</b><span>Saumyadeep Gain &nbsp; · &nbsp; IIT Kharagpur</span></header>
  <div class="studio-intro"><div class="label">Architecture &nbsp; / &nbsp; Product &nbsp; / &nbsp; Data</div>
- <h1>Project studio</h1><p class="lead">Explore a decision, change the inputs and check the result.</p></div>
+ <h1 tabindex="-1">Project studio</h1><p class="lead">Explore a decision, change the inputs and check the result.</p></div>
  <div class="casegrid">${cards}</div>
  <p class="help edge">The simulations and pilot examples are illustrative. Historical results come from the datasets named in each study. Use “How it works” for scope and limitations.</p>`;
 }

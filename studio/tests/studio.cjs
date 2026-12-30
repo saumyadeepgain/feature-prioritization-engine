@@ -12,7 +12,7 @@ for(let [key,count] of Object.entries({site:4,delivery:3,meter:3,cart:4,split:3,
  run("location.hash='#"+key+"';go("+i+");info()");
  let v=elements.root.innerHTML;
  assert(!/NaN|undefined|Infinity|\\nCart to/.test(v.replace(/onclick="[^"]*"/g,'')),key+' invalid render');
- assert(v.includes('<h1>')&&v.includes('panel'),key);
+ assert(v.includes('<h1 tabindex=')&&v.includes('panel'),key);
  for(const m of v.matchAll(/on(?:click|submit|change)="([^"]+)"/g)){
  let js=m[1].replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
  try{new Function('event',js)}catch(err){console.error(js);throw err}

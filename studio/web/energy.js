@@ -39,6 +39,7 @@ function exportErrors(){
 
 let topK=5,domain='All',algorithm='Fusion',auditFilter='All queries';
 const ragModels=['Words','Characters','Fusion'],cutoffs=[1,3,5,10];
+function setRagDomain(value){domain=value;draw()}
 
 function ragAudit(r,model=algorithm,k=topK){
  const found=r[model].slice(0,k);
@@ -70,7 +71,7 @@ function ragPage(){
  const misses=rows.filter(r=>ragAudit(r).recall===0).length;
  const nav=tabs('Comparison','Query audit');
  const acts=tools(
-  sel('Domain',['All','finance','biomedical','legal'],domain,'domain=this.value;draw()'),
+  sel('Domain',['All','finance','biomedical','legal'],domain,'setRagDomain(this.value)'),
   sel('Cutoff',cutoffs.map(k=>[k,'Top '+k]),topK,'topK=+this.value;draw()'),
   sel('Algorithm',ragModels,algorithm,'algorithm=this.value;draw()')
  );

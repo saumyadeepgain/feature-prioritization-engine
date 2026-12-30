@@ -9,7 +9,7 @@ run('assert(!DB.hold);assert.equal(DB.queue.length,100);assert.equal(DB.queue[9]
 for (const [k,v] of Object.entries({site:4,delivery:3,meter:3,cart:4,split:3,rag:2})){
  for(let i=0;i<v;i++){
   run("location.hash='#"+k+"';go("+i+");info()");
-  assert(el.root.innerHTML.includes('<h1>'));
+  assert(el.root.innerHTML.includes('<h1 tabindex='));
   for(const m of el.root.innerHTML.matchAll(/on(?:click|submit|change)="([^"]+)"/g)){
    const code=m[1].replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
    new Function('event',code);
