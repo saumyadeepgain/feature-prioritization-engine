@@ -16,7 +16,7 @@ const device=()=>$('device').selectedOptions[0].textContent;
 const segment=()=> $('device').value==='all'?Studio.sum(rows):rows[+$('device').value].n;
 const step=()=>+$('step').value;
 const origin=()=>imported?'Imported aggregate counts':'Simulated shop';
-function route(){
+function route(moveFocus=false){
   const page=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'funnel';
   for(const id in pages) $(id).hidden=page!==id;
   $('heading').textContent=pages[page];
@@ -26,8 +26,9 @@ function route(){
     else a.removeAttribute('aria-current');
   });
   window.scrollTo(0,0);
+  if(moveFocus && !document.querySelector('dialog[open]')) $('heading').focus({preventScroll:true});
 }
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>route(true));
 function updateSource(text,local){
   const validated=Studio.read(text);
   imported=local; rows=validated;
@@ -63,7 +64,7 @@ function renderFunnel(){
     const tr=$('breakdown').insertRow(), btn=document.createElement('button');
     tr.className=String(i)===selected?'on':'';
     btn.textContent=r.name;btn.className='text';
-    btn.onclick=()=>{$('device').value=i;renderFunnel();window.scrollTo(0,0)};
+    btn.onclick=()=>{$('device').value=i;renderFunnel();$('device').focus({preventScroll:true});window.scrollTo(0,0)};
     tr.insertCell().append(btn);
     r.n.map(fmt).concat([pct(Studio.rate(r.n[2],r.n[1])),pct(Studio.rate(r.n[3],r.n[0]))])
       .forEach(s=>tr.insertCell().textContent=s);
@@ -158,6 +159,9 @@ $('feature').onsubmit=e=>{
   if(editing)Object.assign(editing,f);else items().push(f);
   $('editor').close();renderRoadmap();
 };
+document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('close',()=>{
+  if(document.activeElement===document.body || !document.activeElement.getClientRects().length) $('heading').focus({preventScroll:true});
+}));
 document.querySelectorAll('.close').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
 $('load').onclick=()=>{$('error').textContent='';$('file').value='';$('importer').showModal()};
 $('reset').onclick=()=>{updateSource(Studio.sample,false);$('importer').close();location.hash='funnel'};
