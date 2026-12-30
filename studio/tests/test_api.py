@@ -2,7 +2,16 @@ from fastapi.testclient import TestClient
 from api import app,BASE
 import unittest,json
 c=TestClient(app)
-data=json.loads((BASE/'reports/cases.json').read_text())
+fixture = BASE / "reports/cases.json"
+if fixture.is_file():
+    data = json.loads(fixture.read_text(encoding="utf-8"))
+else:
+    # Use the public example with three promise windows and frozen reference scores.
+    # Keep the larger, independently trained case comparison when available.
+    example = json.loads((BASE / "examples/scoring.json").read_text(encoding="utf-8"))
+    data = [dict(example, local=False, days=days, score=score) for days, score in [
+        (5, 0.4418608658619676), (12, 0.31354092327172284), (24, 0.15103839799632324)
+    ]]
 def params(d):
     return {k:d[k] for k in ('origin','destination','days','merchants','amount','freight','weekday','items')}|{'multi_state':(d['origin']==d['destination'] and not d['local'])}
 class TestService(unittest.TestCase):

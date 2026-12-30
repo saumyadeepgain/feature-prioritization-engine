@@ -108,7 +108,13 @@ def score(b):
 
 @app.get('/', response_class=FileResponse)
 def index():
-    return FileResponse(BASE / 'Project_Studio.html', media_type='text/html')
+    # A clean clone includes the public page. Locally rebuilt editions are optional.
+    for page in (BASE / 'Project_Studio.html', BASE / 'Studio_Public.html',
+                 BASE.parent / 'web' / 'studio.html'):
+        if page.is_file():
+            return FileResponse(page, media_type='text/html')
+    from fastapi import HTTPException
+    raise HTTPException(status_code=404, detail="Run python build.py --public in studio/")
 
 
 @app.get('/health')

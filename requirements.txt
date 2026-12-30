@@ -8,3 +8,6 @@ seaborn>=0.13.0
 pytest>=8.0.0
 nbformat>=5.9.0
 ipykernel>=6.28.0
+
+# The repository test suite also exercises the Studio scoring API.
+-r studio/requirements.txt
