@@ -1,7 +1,9 @@
 name: Portfolio review evidence checks
 on:
   push:
-    branches: ['portfolio/full-audit-2026-12-30']
+    branches: ['main', 'portfolio/full-audit-2026-12-30', 'portfolio/refinement-2026-12-30', 'portfolio/release-2026-12-30']
+  pull_request:
+    branches: ['main']
 permissions:
   contents: read
 concurrency:
@@ -18,5 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run bounded synthetic checks
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test browser analysis
         run: node --test web-tests/analysis.test.js
+      - name: Test constraint-aware solver
+        run: python -m unittest discover -s tests -p test_release_constraints.py -v

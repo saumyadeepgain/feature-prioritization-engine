@@ -1,0 +1,15 @@
+{
+  "description": "Hypothetical constraints for the existing ten-feature illustrative backlog; not customer requirements.",
+  "mandatory": ["F09"],
+  "requires": {"F05": ["F09"], "F04": ["F09"], "F08": ["F09"], "F06": ["F03"]},
+  "exclusions": [["F04", "F06"]],
+  "budgets": {"likely": "25", "high": "25"},
+  "assumption_notes": [
+    "Role-based permissions (F09) is treated as a mandatory governance gate for this hypothetical quarter.",
+    "SSO (F05), collaboration (F04), and workflow integrations (F08) require the hypothetical permissions gate.",
+    "The AI assistant (F06) requires the core UX palette (F03) as a fictional product-framework dependency.",
+    "The same specialist team can staff either F04 or F06 this quarter, not both.",
+    "High effort uses the existing effort_max estimate, not a percentile and not a measured overrun.",
+    "These are explicitly editable planning assumptions, not verified technical dependencies or customer evidence."
+  ]
+}
