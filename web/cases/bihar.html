@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bihar tourism · Saumyadeep Gain</title>
+<meta name="description" content="Could a longer stay turn a heritage visit into a second day of local spending? Test the visitor growth and spend needed to reach ₹10,000 crore by 2030.">
+<link rel="stylesheet" href="assets/cases.css">
+
+</head>
+<body class="bihar">
+<header><a href="../index.html" class="brand"><i>SG</i> Saumyadeep Gain</a><a href="../work.html">← All projects</a></header>
+<main>
+<div class="intro"><div><div class="kicker">Business Wars 4.0 · IIM Bodh Gaya</div><h1>Bihar <em>tourism</em></h1></div><div><p>Could a longer stay turn a heritage visit into a second day of local spending? Test the visitor growth and spend needed to reach ₹10,000 crore by 2030.</p><p class="small">Team CaseT · 2025 competition proposal · Rebuilt scenario model</p></div></div>
+<noscript>Enable JavaScript to interact with this case study.</noscript>
+<section class="panel">
+<div class="aside"><div class="kicker">01 / Scenario inputs</div><h3>From 2025 to 2030</h3>
+<div id="choices" class="actions"><button>Low</button><button aria-pressed="true">Base</button><button>High</button></div>
+<label><span class="row">Investment <output id="cap"></output></span><input aria-label="Investment in crore rupees" id="budget" type="range" min="5000" max="6000" step="50" value="5500"></label>
+<label><span class="row">Yearly visitor growth <output id="gr"></output></span><input aria-label="Yearly visitor growth" id="growth" type="range" min="5" max="40" value="28"></label>
+<label><span class="row">Spend per visit by 2030 <output id="up"></output></span><input aria-label="Total change in spend per visit" id="uplift" type="range" min="0" max="30" value="20"></label>
+<p class="small">The base case assumes 28% annual growth and a 20% total increase in spend per visit over five years. All inputs are illustrative.</p>
+<div class="actions space"><a class="button" href="assets/Bihar-2030.xlsx" download>↓ Editable Excel model</a><button id="csv">↓ CSV</button></div>
+</div>
+<div class="main">
+<div class="row"><h3>Annual visitor spending</h3><span class="tag">₹ crore</span></div>
+<div id="stats" class="metrics" aria-live="polite"></div>
+<div id="graph" class="chart"></div>
+<p class="note" id="insight"></p>
+<details><summary>See annual values and assumptions</summary><div class="scroll" id="years"></div><p>The competition proposal starts at ₹2,000 crore in 2025. Each year, visits compound and spend per visit rises by one fifth of the selected total change. The comparison assumes 8% annual growth with no change in spend per visit.</p><p>The spending gap sums the differences from the comparison for 2026–30. It does not measure profit, tax receipts or attributable project returns. Investment changes the budget comparison only. The model estimates no causal link from investment to demand.</p></details>
+</div>
+</section>
+<section class="block pair"><div><div class="kicker">02 / The benchmark</div><h2>Give visitors a reason to stay.</h2><p>The team saw a gap between Bihar’s heritage appeal and the share of visitors arriving from abroad. Rajasthan suggested a route built around several historic sites. Kerala offered a model for linking nature and hospitality. Goa suggested testing travel partnerships.</p></div>
+<div><h3>Visitor mix in the case deck</h3><div class="scroll"><table><thead><tr><th>Destination</th><th>Visits</th><th>Foreign share</th></tr></thead><tbody><tr><td>Bihar</td><td>34.5M</td><td>1%</td></tr><tr><td>Rajasthan</td><td>50M+</td><td>15%</td></tr><tr><td>Kerala</td><td>45M+</td><td>18%</td></tr><tr><td>Goa</td><td>8M+</td><td>35%</td></tr></tbody></table></div><p class="small space">The team’s comparison uses historical figures with inconsistent reporting periods. Treat them as prompts for research. They do not feed the model.</p></div></section>
+<section class="block"><div class="kicker">03 / Implementation</div><h2>Test one route before expanding.</h2>
+<div class="cols"><div><span class="tag">Month 06</span><h3>Map the visitor journey</h3><p>Check transport, site access and rest stops along Bodh Gaya, Rajgir and Nalanda. Recruit women-led cafés and local craft groups. Establish a baseline for overnight stays.</p></div><div><span class="tag">Month 12</span><h3>Open a pilot hub</h3><p>Try the team’s “Mini Bihar” exhibit in Bodh Gaya with guides and onward bookings. Track how many visitors book a second stop and what local operators earn.</p></div><div><span class="tag">Month 24</span><h3>Extend what works</h3><p>Compare overnight stays with a similar route. Expand farm stays, guided nature visits and artisan workshops only where demand and local capacity support them.</p></div></div>
+<details><summary>What came from the original proposal?</summary><p>Team CaseT proposed the investment range of ₹5,000–6,000 crore, the revenue path, the destination comparison and the three milestones. The interactive growth assumptions, reference case, spending gap and pilot criteria are new for this reconstruction. Saumyadeep Gain participated as a team member.</p></details></section>
+</main>
+<footer><a href="../work.html">← All projects</a><a href="opensoft.html">Next case · Opensoft →</a></footer>
+<script src="assets/cases.js"></script>
+
+<script>
+const titles=['Year','Scenario (INR cr)','Case target (INR cr)','Reference (INR cr)','Gap vs reference (INR cr)'];
+const targets=[2000,3000,4500,6000,8000,10000],years=targets.map((_,i)=>2025+i);
+const presets=[[5000,16,10],[5500,28,20],[6000,38,25]],inputs=['budget','growth','uplift'].map($);
+let rows;
+function draw(){
+ const [budget,g,u]=inputs.map(e=>+e.value);
+ $('cap').textContent='₹'+n(budget)+' cr';$('gr').textContent=g+'%';$('up').textContent='+'+u+'%';
+ const model=years.map((_,i)=>2000*(1+g/100)**i*(1+i*u/500)),ref=years.map((_,i)=>2000*1.08**i);
+ rows=years.map((year,i)=>[year,model[i],targets[i],ref[i],model[i]-ref[i]]);
+ const extra=rows.reduce((s,r)=>s+r[4],0),gap=model[5]-10000,needed=100*((5/(1+u/100))**.2-1);
+ stats('stats',[['2030 spend','₹'+n(model[5])],['vs 2030 target',(gap>=0?'+':'−')+'₹'+n(Math.abs(gap))],['5-year gap',(extra<0?'−':'')+'₹'+n(Math.abs(extra))]]);
+ trend('graph',years,[['Your scenario',model],['Team target',targets,true],['8% reference',ref,true]],0,Math.max(10000,Math.ceil(model[5]/2000)*2000),'Annual gross visitor spending in crore rupees, 2025 through 2030');
+ $('years').style.maxWidth='100%';table('years',['Year','Scenario','Target','Reference','Gap'],rows.map(r=>[r[0],...r.slice(1).map(x=>n(x))]));
+ $('insight').textContent='The 2030 target needs '+n(needed,1)+'% annual visitor growth at this spending level. The five-year spending gap against the reference is '+n(extra/budget,2)+'× the ₹'+n(budget)+' crore budget. This ratio compares gross spending with investment and cannot establish ROI.';
+ [...$('choices').children].forEach((b,i)=>b.setAttribute('aria-pressed',presets[i].every((x,k)=>x===+inputs[k].value)))
+}
+inputs.forEach(e=>e.oninput=draw);
+[...$('choices').children].forEach((b,i)=>b.onclick=()=>{inputs.forEach((e,k)=>e.value=presets[i][k]);draw()});
+$('csv').onclick=()=>saveCSV('bihar-scenario',[['Investment (INR cr)','Annual visit growth (%)','Spend uplift (%)'],inputs.map(e=>e.value),titles,...rows.map(r=>r.map(x=>+x.toFixed(2)))]);
+draw();autoChart('graph',draw);
+compactPanel('Scenario inputs',()=> '₹'+n(+$('budget').value)+' crore');
+</script>
+</body>
+</html>

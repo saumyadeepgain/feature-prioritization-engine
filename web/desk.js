@@ -86,8 +86,17 @@ function updateSize(){
   $('context').textContent=transitions[s];
   $('hypothesis').textContent='Test idea · '+proposals[s]+'. Randomize at entry to this step and measure progression within a fixed window. Current period rate '+pct(p)+'. Confirm it matches the test window before sizing.';
   const count=Studio.perArm(p,value('mde'));
+  $('audience').textContent='';
+  $('simulate').href='experiment.html';
+  $('simulate').textContent='Open A/B simulator →';
   $('sample').textContent='Choose a baseline and lift with a target below 100%, sufficient outcomes and positive daily traffic.';
   if(count && $('mde').checkValidity() && $('daily').checkValidity()){
+    const missing=2*count-n[s];
+    $('audience').textContent=fmt(n[s])+' eligible in this snapshot. '+(missing>0?fmt(missing)+' additional users needed.':'Enough users by count.');
+    if(count>=500&&count<=30000&&p>=.01&&p<=.95&&value('mde')<=5){
+      $('simulate').href='experiment.html?p='+(100*p).toFixed(2)+'&d='+value('mde')+'&k='+count;
+      $('simulate').textContent='Simulate this design 1,000 times →';
+    }
     $('sample').innerHTML='<b>'+fmt(count)+' users per arm</b>'+fmt(count*2)+' total · '+fmt(Math.ceil(count*2/value('daily')))+' days of enrollment at the stated traffic.';
   }
 }

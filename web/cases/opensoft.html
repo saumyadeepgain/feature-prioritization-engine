@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opensoft · Saumyadeep Gain</title>
+<meta name="description" content="Can recent check-ins predict next month’s empathy score? Compare eight fictional employee histories with their peers, then inspect how the forecast performed.">
+<link rel="stylesheet" href="assets/cases.css">
+<style>.rail{height:12px;background:#e1e6ed;border-radius:3px;overflow:hidden;margin:7px 0 18px}.rail div{height:100%}.pair>*{min-width:0}</style>
+</head>
+<body class="opensoft">
+<header><a href="../index.html" class="brand"><i>SG</i> Saumyadeep Gain</a><a href="../work.html">← All projects</a></header>
+<main>
+<div class="intro"><div><div class="kicker">Technology General Championship · IIT Kharagpur</div><h1>Open<em>soft</em></h1></div><div><p>Can recent check-ins predict next month’s empathy score? Compare eight fictional employee histories with their peers, then inspect how the forecast performed.</p><p class="small">Rajendra Prasad Hall team · 2025 · Rebuilt with synthetic data</p></div></div>
+<noscript>Enable JavaScript to interact with this case study.</noscript>
+<section class="panel"><div class="aside">
+<div class="kicker">01 / Personal view</div><h3>Monthly check-ins</h3>
+<label>Career stage<select id="stage"></select></label>
+<div class="actions" id="measure"><button aria-pressed="true">Empathy</button><button aria-pressed="false">Resilience</button></div>
+<label>Recent history<select id="duration"><option value="12">Last 12 months</option><option value="6">Last 6 months</option><option value="20">All 20 months</option></select></label>
+<p class="small" id="context"></p>
+<div class="actions space"><button id="download">↓ History CSV</button><button id="reset">Reset</button></div>
+</div>
+<div class="main">
+<div class="row"><h3 id="chart-name"></h3><span class="tag">Simulated · 0–100</span></div>
+<div class="metrics" id="stats" aria-live="polite"></div><div id="graph" class="chart"></div>
+<p class="note" id="insight"></p>
+<details><summary>View monthly values</summary><div id="monthly" class="scroll"></div></details>
+</div></section>
+<section class="block pair">
+<div><div class="kicker">02 / Independent replay</div><h2>Test against a simple rule.</h2>
+<p>Each month, the model sees the previous five pairs of scores. It predicts one empathy score one month ahead. The test covers the same 500 fictional profiles over four later months, for 2,000 forecasts.</p>
+<p id="accuracy"></p>
+<div class="actions space"><a href="assets/Opensoft-model.zip" class="button" download>↓ Python model &amp; instructions</a></div></div>
+<div><h3>Mean absolute error</h3><p class="small">Average distance from the observed score, in points. Lower is better.</p><div id="errors" class="space"></div>
+<details><summary>Training split and limitations</summary><p>The generator creates 500 profiles with 20 months each. Scores share a stable personal baseline and a changing monthly effect. This structure deliberately makes the series predictable. Career stage only defines the peer group.</p>
+<p id="validation"></p><p>This fresh implementation demonstrates the approach in the team's project description. The original dataset, trained weights and test results were unavailable. These scores cannot validate workplace behaviour, decide employment outcomes or identify individual needs.</p></details></div>
+</section>
+<section class="block">
+<div class="kicker">03 / Score construction</div><h2>What moves the score?</h2>
+<p>Two measures form each dimension. Average the pair, multiply by its relative weight and divide the sum across dimensions by the sum of the weights. The measure names and weights below are illustrative.</p>
+<details><summary id="rubricTitle">Inspect 26 measures across 13 dimensions</summary><div class="scroll" id="rubric"></div></details>
+</section>
+<section class="block"><div class="kicker">04 / Programme design</div><h2>Let employees choose their support.</h2>
+<p>Keep check-ins voluntary and private. Show employees their own history and an aggregate peer reference. Offer three levels of support without assigning people to a tier by score.</p>
+<div class="cols"><div><span class="tag">Months 1–3</span><h3>Self-guided reflection</h3><p>Test whether participants understand the questions and score explanations. Provide a personal journal and a clear way to opt out.</p></div>
+<div><span class="tag">Months 4–8</span><h3>Peer practice</h3><p>Invite participants to facilitated group sessions. Compare attendance and usefulness across stages without sharing personal histories.</p></div>
+<div><span class="tag">Months 9–13</span><h3>Individual coaching</h3><p>Offer a confidential route to a coach. Review uptake, opt-outs and voluntary feedback before expanding the programme.</p></div></div>
+<p class="small space">The original team project described eight stages, 26 measures, an LSTM, three support levels and a 13-month rollout. This version proposes new details for each.</p></section>
+</main>
+<footer><a href="../work.html">← All projects</a><a href="caresignal.html">Next case · CareSignal →</a></footer>
+<script src="assets/cases.js"></script>
+<script src="assets/forecasts.js"></script>
+<script>
+const data=forecastData,metrics=data.metrics;
+$('stage').innerHTML=data.stages.map((s,i)=>'<option value="'+i+'">'+s.name+'</option>').join('');
+let metric=0,csv;
+const labels=['Empathy','Resilience'];
+function draw(){
+ const k=+$('stage').value, profile=data.stages[k],count=+$('duration').value,from=20-count;
+ const idx=Array.from({length:count},(_,i)=>from+i),months=idx.map(i=>'M'+(i+1));
+ const act=idx.map(i=>profile.actual[i][metric]),peer=idx.map(i=>profile.peer[i][metric]),pred=idx.map(i=>i<16?null:profile.forecast[i-16]);
+ const delta=act.at(-1)-peer.at(-1),change=act.at(-1)-act[0],signed=x=>(x<0?'−':'+')+n(Math.abs(x),1);
+ $('chart-name').textContent=labels[metric]+' by month';
+ $('context').textContent='Profile 0'+(1+k)+' is compared with '+profile.peers+' other profiles at the same stage. Switching stages loads a different fictional person.';
+ stats('stats',[['Month 20',n(act.at(-1),1)],['Peer average',n(peer.at(-1),1)],['Since '+months[0],signed(change)]]);
+ const series=[['Profile',act],['Stage mean',peer,true]];
+ if(!metric)series.push(['LSTM',pred]);
+ const vals=series.flatMap(a=>a[1]).filter(x=>x!==null);
+ trend('graph',months,series,Math.max(0,Math.floor((Math.min(...vals)-2)/4)*4),Math.min(100,Math.ceil((Math.max(...vals)+2)/4)*4),labels[metric]+' trend for '+profile.name);
+ $('insight').textContent=(metric?'The latest resilience score is '+n(Math.abs(delta),1)+' points '+(delta<0?'below':'above')+' the peer mean. Only empathy is forecast in this model.':'The month 20 forecast was '+n(pred.at(-1),1)+', a difference of '+n(Math.abs(act.at(-1)-pred.at(-1)),1)+' points from the observed score. Across this stage, average test error was '+n(profile.error,2)+' points.');
+ const head=['Month',labels[metric],'Peer mean',...metric?[]:['Forecast']];
+ csv=[head,...idx.map((i,j)=>[months[j],act[j],peer[j],...metric?[]:[pred[j]??'—']])];
+ table('monthly',head,csv.slice(1));
+ $('rubricTitle').textContent='See 26 measures · '+profile.name+' · Month 20';
+ table('rubric',['Dimension','Measure A','A score','Measure B','B score','Weight','Weighted points'],data.rubric.map(([dim,a,b,e,r],j)=>{
+  const w=metric?r:e,total=data.rubric.reduce((s,row)=>s+row[3+metric],0);
+  let v=profile.last;
+  return [dim,a,v[2*j],b,v[2*j+1],w+' / '+total,n((v[2*j]+v[2*j+1])/2*w/total,2)]
+ }));
+ [...$('measure').children].forEach((b,i)=>b.setAttribute('aria-pressed',metric===i));
+}
+[...$('measure').children].forEach((b,i)=>b.onclick=()=>{metric=i;draw()});
+$('duration').onchange=$('stage').onchange=draw;
+$('reset').onclick=()=>{$('stage').value='0';$('duration').value='12';metric=0;draw()};
+$('download').onclick=()=>saveCSV('synthetic-'+$('stage').value+'-'+labels[metric],csv);
+$('accuracy').textContent='The long short-term memory model (LSTM) reduced average error by '+n((1-metrics.mae/metrics.previous)*100,1)+'% compared with repeating the last score in this simulation.';
+$('validation').textContent='Targets in months 6–14 train the model. Months 15–16 select epoch '+metrics.epoch+' of 35 with '+n(metrics.validation,2)+' points of validation error. Months 17–20 are held out. Earlier observed test months become inputs as time advances. Input scaling uses training windows only.';
+$('errors').innerHTML=[['LSTM',metrics.mae],['Five-month average',metrics.moving],['Previous month',metrics.previous]].map(([k,v],i)=>'<div class="row"><span>'+k+'</span><b>'+n(v,2)+'</b></div><div class="rail"><div style="background:'+(i?'#8c9caf':'var(--accent)')+';width:'+v/5*100+'%"></div></div>').join('');
+draw();autoChart('graph',draw);
+compactPanel('Explore',()=>data.stages[+$('stage').value].name+' · '+labels[metric]);
+</script>
+</body>
+</html>

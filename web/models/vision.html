@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where to draw the line · Saumyadeep Gain</title>
+<meta name="description" content="Change the detection threshold to see how often a classifier confuses real photographs with generated faces.">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="lab.css">
+</head><body class="vision">
+<header><a class="brand" href="../work.html" aria-label="Back to Saumyadeep Gain’s work"><span class="stamp">sg</span><span>Saumyadeep Gain</span></a><nav aria-label="Other model demos"><a href="vision.html" aria-current="page">Faces</a><a href="speech.html" >Speech</a><a href="caption.html" >Captions</a><a href="rag.html" >Retrieval</a></nav></header>
+<main>
+<div class="intro"><div><div class="kicker">Computer vision  /  DenseNet-121</div><h1>Where to <em>draw the line</em></h1><p>Change the detection threshold to see how often a classifier confuses real photographs with generated faces.</p></div>
+<div class="aside"><strong>128 unseen images</strong><p>64 photographs and 64 StyleGAN images. The page uses stored scores and contains no portraits.</p></div></div>
+<noscript>Enable JavaScript for the interactive results. All calculations run in this browser.</noscript>
+<div class="lab"><section class="plot" aria-label="Score histogram">
+<div class="line"><span class="plotkey">Generated-face score</span><span class="small">20 bins</span></div>
+<div id="hist"></div>
+<div class="legend"><span><i></i>Real</span><span><i class="other"></i>StyleGAN</span><span><i class="rule"></i>Threshold</span></div>
+<div class="answer"><p id="take"></p></div>
+</section><aside>
+<div class="line"><label for="cut"><strong>Decision threshold</strong></label><output class="value" id="threshold" for="cut"></output></div>
+<input type="range" min="0" max="100" value="50" id="cut" step="1">
+<div class="line fine"><span>Flag more</span><span>Flag fewer</span></div>
+<div id="result" aria-live="polite"></div><button id="reset">Reset to 0.50</button>
+</aside></div>
+<div class="audit">
+<section><div class="kicker">Study notes</div><h2>What the score means</h2><p>A score at or above the threshold triggers a flag. Changing the cutoff moves cases between the four cells. The model saw one generator, so its score cannot authenticate a photograph.</p>
+<p>The pilot trains the repository’s classifier head on 416 images using a frozen ImageNet backbone. It uses 64 validation images to select the epoch, then evaluates a separate 128-image sample. Images were resized to 128 × 128.</p>
+<div class="actions"><a href="https://github.com/saumyadeepgain/deepfake-detector">Base repository</a><a href="https://huggingface.co/datasets/TheKernel01/140k-Real-and-Fake-Faces">140K faces</a></div>
+</section><aside><div class="kicker">Fixed test set · original cutoff 0.50</div><div id="baseline"></div><p class="fine">The slider explores the test set. A deployment threshold would require separate validation and checks across generators, subjects and compression levels.</p><div id="more"></div><div class="actions"><a href="vision-results.json" download>Download results ↓</a></div></aside>
+</div>
+</main>
+<footer><a href="../work.html">← All projects</a><span>Saumyadeep Gain · Model studies</span></footer>
+<script src="vision-data.js"></script><script src="lab.js"></script><script src="vision.js"></script></body></html>

@@ -14,7 +14,7 @@
 <header><div class="wrap bar">
 <a class="brand" href="cartscope.html"><img src="mark.svg" alt="" width="36" height="36">Cartscope</a>
 <nav aria-label="Workspace"><a href="#funnel">Funnel</a><a href="#experiment">Experiment</a><a href="#roadmap">Roadmap</a></nav>
-<a class="out" href="./">Portfolio ↗</a></div></header>
+<a class="out" href="work.html">Portfolio →</a></div></header>
 <main class="wrap">
 <noscript>Enable JavaScript to use Cartscope.</noscript>
 <div class="bar headline">
@@ -53,7 +53,7 @@
 <div id="sample" aria-live="polite"></div>
 <p>Use your measured daily volume. The default 500 is illustrative. Split new eligible users equally, keep assignments fixed and wait for every outcome window to close.</p>
 <p>Two-sided test at 5% significance and 80% power. The calculation assumes independent users and a fixed end date. Check purchase rate, revenue per eligible user and page latency before rollout.</p>
-<button id="propose" class="primary">Draft a roadmap item →</button>
+<p id="audience"></p><div class="actions"><a id="simulate" href="experiment.html">Run 1,000 A/B trials →</a><a href="fieldnotes.html#cart">Research plan →</a></div><br><button id="propose" class="primary">Draft a roadmap item →</button>
 </article>
 <article><div class="bar"><h2>Read a finished test</h2><button class="text" id="example">Load game example</button></div>
 <p id="abnote">Enter independent group totals and successes from a completed 50/50 test. These counts are separate from the funnel.</p>
@@ -71,8 +71,8 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Release roadmap, scrollable"><table><thead><tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Weeks</th><th>RICE</th><th>Plan</th><th>Actions</th></tr></thead><tbody id="items"></tbody></table></div>
 <p>RICE ranks reach × impact × confidence ÷ effort. The optimizer maximizes total value (10 × impact × confidence per item) within capacity. These are planning assumptions. Review dependencies before committing.</p></article>
 </section>
-<footer class="bar"><span>Data stays in this tab. Export before refreshing.</span><a href="https://github.com/saumyadeepgain/feature-prioritization-engine/tree/main/web">Source on GitHub ↗</a></footer>
-</main>
+<footer class="bar"><span>Data stays in this tab. Export before refreshing.</span><a href="https://github.com/saumyadeepgain/feature-prioritization-engine/tree/main/web">Source on GitHub →</a></footer>
+<p>After checkout &nbsp; · &nbsp; <a href="retention.html">Repeat purchase</a> &nbsp; / &nbsp; <a href="rfm.html">RFM segments</a> &nbsp; / &nbsp; <a href="offerlab.html">OfferLab</a></p></main>
 <dialog id="importer" aria-labelledby="importer-title"><div class="bar"><h2 id="importer-title">Use store data</h2><button class="text close">Close</button></div>
 <p>Choose a CSV with one row per device. Use whole counts for visitors, cart users, checkout starts and buyers in the same date range. Omit names and IDs. Maximum 50 rows, 64 KB.</p>
 <div class="actions"><a href="funnel.csv" download>CSV template ↓</a><a href="ga4.sql" download>GA4 query ↓</a></div>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace the evidence · Saumyadeep Gain</title>
+<meta name="description" content="Ask a question about these four model studies. The browser ranks the project notes, selects a supporting sentence and shows its source.">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="lab.css">
+</head><body class="rag">
+<header><a class="brand" href="../work.html" aria-label="Back to Saumyadeep Gain’s work"><span class="stamp">sg</span><span>Saumyadeep Gain</span></a><nav aria-label="Other model demos"><a href="vision.html" >Faces</a><a href="speech.html" >Speech</a><a href="caption.html" >Captions</a><a href="rag.html" aria-current="page">Retrieval</a></nav></header>
+<main>
+<div class="intro"><div><div class="kicker">Retrieval  /  Agentic RAG evaluation</div><h1>Trace the <em>evidence</em></h1><p>Ask a question about these four model studies. The browser ranks the project notes, selects a supporting sentence and shows its source.</p></div>
+<div class="aside"><strong>Two separate evaluations</strong><p>Try a local BM25 search here. Below, compare retrieval and cited answers on 30 sample RAGBench questions.</p></div></div>
+<noscript>Enable JavaScript for the interactive results. All calculations run in this browser.</noscript>
+<div class="lab"><section class="plot">
+<div class="line"><span class="plotkey">Search the studies</span><span class="small" id="nDocs"></span></div>
+<form id="query"><input type="search" id="q" maxlength="250" aria-label="Question about the projects" value="How many speakers were tested?" required><button type="submit">Search</button></form>
+<div class="chips" role="group" aria-label="Example questions"><button>Face model threshold</button><button>Caption references</button><button>RAG reader</button></div>
+<div class="answer" aria-live="polite"><div class="small" id="outcome"></div><p id="answer"></p></div>
+</section><aside><div class="line"><h3>Ranked evidence</h3><span class="small">BM25 score</span></div><div id="citations"></div><p class="fine">The highest-scoring sentence is copied verbatim from the top note. Queries with no matching content words return no answer.</p></aside></div>
+<div class="audit">
+<section><div class="kicker">Study notes</div><h2>How often was the source found?</h2>
+<p>The pooled RAGBench sample contains 89 documents and ten questions in each of finance, biomedicine and law. Recall@5 measures the share of paired document IDs found among five results, averaged across questions.</p>
+<p>The neural run combines MiniLM and BM25 rankings over 778 chunks, then asks a DistilBERT reader to extract a span from the best three distinct documents. The citation check asks whether the source ID was among the paired documents. It cannot establish factual correctness.</p>
+<div class="actions"><a href="https://github.com/saumyadeepgain/agentic-rag-eval-pipeline">Base repository</a><a href="https://huggingface.co/datasets/rungalileo/ragbench">RAGBench</a></div>
+</section><aside><div class="kicker">RAGBench · local reader</div><div id="baseline"></div>
+<div class="line"><label for="domain" class="label">Question group</label><select id="domain"><option value="">All domains</option><option value="fin">Finance</option><option value="bio">Biomedical</option><option value="legal">Legal</option></select></div>
+<div id="report"></div><details><summary>Four offline pipeline modes</summary><div id="offline"></div><p class="fine">These end-to-end checks use the repository’s deterministic offline provider. They validate execution with hashed embeddings and heuristic answers. No hosted language model or external judge was used.</p></details><div id="more"></div><div class="actions"><a href="rag-results.json" download>Download results ↓</a></div></aside>
+</div>
+</main>
+<footer><a href="../work.html">← All projects</a><span>Saumyadeep Gain · Model studies</span></footer>
+<script src="rag-data.js"></script><script src="lab.js"></script><script src="rag.js"></script></body></html>

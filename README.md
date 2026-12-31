@@ -1,5 +1,7 @@
 # Feature prioritization under a capacity constraint
 
+[**Explore 23 projects**](https://saumyadeep-gain.onrender.com/work.html) · [Sitefold](https://saumyadeep-gain.onrender.com/sitefold.html) · [Architectural portfolio](https://saumyadeep-gain.onrender.com/architecture/index.html) · [Code, data and evaluation notes](studies/README.md)
+
 [Open Project Studio](https://saumyadeep-gain.onrender.com/studio.html) · [Six demos and source](studio/README.md) · [Open OfferLab](https://saumyadeep-gain.onrender.com/offerlab.html)
 
 [Open Cartscope](https://saumyadeep-gain.onrender.com/cartscope.html#roadmap) · [Launch Python dashboard](https://roadmap-sgain.onrender.com) · [Project portfolio](https://saumyadeep-gain.onrender.com/)

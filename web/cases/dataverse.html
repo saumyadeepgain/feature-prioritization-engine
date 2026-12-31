@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataVerse · Saumyadeep Gain</title>
+<meta name="description" content="Where do shoppers leave their carts, and which categories drive demand? Compare browsing time, purchases and payment patterns in the Myntra competition dataset.">
+<link rel="stylesheet" href="assets/cases.css">
+<style>.barRow{margin:14px 0;font-size:15px}.track{margin-top:5px;background:#eeedf5;border-radius:4px;overflow:hidden}.track>div{height:13px;background:var(--accent)}.barRow:first-child .track>div{background:#a44519}.barRow:first-child b{color:#93401c}.pair>*{min-width:0}.aside label{margin:11px 0}.aside select{margin-top:2px}.row h3{margin:0}#bars{margin:26px 0}</style>
+</head>
+<body class="dataverse">
+<header><a href="../index.html" class="brand"><i>SG</i> Saumyadeep Gain</a><a href="../work.html">← All projects</a></header>
+<main>
+<div class="intro"><div><div class="kicker">KOED × IIM Lucknow · Manfest-Varchasva</div><h1>Data<em>Verse</em></h1></div><div><p>Where do shoppers leave their carts, and which categories drive demand? Compare browsing time, purchases and payment patterns in the Myntra competition dataset.</p><p class="small">Team analyticsguys · 2025 · Rebuilt from 3,000 case records</p></div></div>
+<noscript>Enable JavaScript to interact with this case study.</noscript>
+<section class="panel">
+<div class="aside"><div class="kicker">01 / Segment explorer</div><h3>Retail activity · 2023</h3>
+<div class="actions" id="slice"><button aria-pressed="true">Shopping</button><button aria-pressed="false">Checkout</button></div>
+<label>Compare by<select id="group"></select></label>
+<div id="filters"></div>
+<div class="actions"><button id="reset">Clear filters</button><button id="csv">↓ Summary CSV</button></div>
+<p class="small space" id="filterNote"></p></div>
+<div class="main">
+<div class="row"><h3 id="title">Category comparison</h3><select id="metric" aria-label="Chart metric"><option>Cart abandonment</option><option>Purchased units</option><option>Gross basket value</option><option>Browsing time</option><option>Loyalty points</option><option>Discount amount</option></select></div>
+<div id="stats" class="metrics" aria-live="polite"></div>
+<div id="bars"></div>
+<p class="note" id="takeaway"></p>
+<details><summary>See values and sample sizes</summary><div id="detail" class="scroll"></div><p class="small">Values are rounded here. The CSV includes the selected filters, row counts, category totals and per-purchase averages.</p></details>
+</div>
+</section>
+<section class="block pair"><div>
+<div class="kicker">02 / Interpretation</div><h2>Start with the checkout.</h2>
+<p id="analysis"></p><p>Every customer ID appears once. The file can show differences between groups, but it cannot establish repeat purchases, retention or the effect of loyalty points on future spending.</p></div>
+<div><h3>What counts as a purchase?</h3>
+<p>Some rows include prices and quantities even when the cart was abandoned. This analysis counts only rows with the abandonment flag set to zero as purchases. A row represents one recorded shopping event.</p>
+<details><summary>How all 14 fields are used</summary>
+<p>Customer and product identifiers give 3,000 distinct customers and 870 product codes. City, category and browsing duration define the shopping view. Payment method, purchase quarter, age band and recorded gender define checkout segments.</p>
+<p>Price × quantity gives gross basket value before discount. Discount is treated as a rupee amount per purchase, as the brief describes an amount. Points, basket and discount are means per purchase. Units are totals. Browsing minutes and abandonment rates use all rows.</p>
+<p>Only aggregated cells are included. Each view sums to the same 3,000 events. Switching views clears filters because the two groupings cannot be joined at customer level. The smallest published group contains 11 events.</p></details>
+</div></section>
+<section class="block"><div class="kicker">03 / Experiment plan</div><h2>Three decisions to test</h2>
+<div class="cols"><div><span class="tag">Recovery</span><h3>Save a cart for later</h3><p>Offer a resume link at random to eligible shoppers who leave checkout. Compare completed purchases within 48 hours. Watch unsubscribes and duplicate sends.</p></div><div><span class="tag">Inventory</span><h3>Check supply against demand</h3><p>Use category and city unit totals to choose where to review stock. Obtain stock balances, returns and supplier lead times before changing reorder points.</p></div><div><span class="tag">Personalisation</span><h3>Test the next recommendation</h3><p>Compare a recently browsed category with a generic collection for consenting visitors. Measure incremental purchases and margin after discounts.</p></div></div>
+<p class="small space">The competition supplied the dataset and problem brief. The groupings, analysis and experiment designs are a new reconstruction. These findings describe the case data only.</p></section>
+</main>
+<footer><a href="../work.html">← All projects</a><a href="bihar.html">Next case · Bihar tourism →</a></footer>
+<script src="assets/cases.js"></script>
+<script src="assets/retail.js"></script>
+<script>
+const dimensions=[['Category','City','Browsing time'],['Payment method','Quarter','Age band','Gender']];
+let view=0,csv=[];
+const options=items=>items.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');
+const total=rows=>rows.reduce((s,r)=>s.map((x,j)=>x+r.at(j-7)),Array(7).fill(0));
+function setView(id){
+ view=id;
+ [...$('slice').children].forEach((b,i)=>b.setAttribute('aria-pressed',view===i));
+ $('group').innerHTML=options(dimensions[view]);
+ $('filterNote').textContent=view?'Checkout groups payment, quarter, age and gender. Changing views resets filters.':'Shopping groups category, city and browsing time. Changing views resets filters.';
+ setFilters()
+}
+function setFilters(){
+ const group=+$('group').value;
+ $('filters').innerHTML=dimensions[view].map((d,i)=>{
+  if(i===group)return '';
+  const values=[...new Set(retail.tables[view].map(r=>r[i]))].sort();
+  if(d==='Browsing time')values.unshift(values.pop());
+  return '<label>'+d+'<select data-index="'+i+'"><option value="">All</option>'+values.map(x=>'<option>'+x+'</option>').join('')+'</select></label>'
+ }).join('');
+ $('filters').querySelectorAll('select').forEach(e=>e.onchange=draw);
+ draw();
+}
+function draw(){
+ const group=+$('group').value,metric=$('metric').selectedIndex,keys=dimensions[view];
+ const filters=[...$('filters').querySelectorAll('select')].filter(e=>e.value);
+ const filtered=retail.tables[view].filter(r=>filters.every(e=>r[e.dataset.index]===e.value));
+ const [count,lost,time,units,gross]=total(filtered);
+ const measure=([c,l,t,u,g,d,p])=>[100*l/c,u,g/(c-l),t/c,p/(c-l),d/(c-l)];
+ const value=x=>[n(x,1)+'%',n(x),'₹'+n(x),n(x,1)+' min',n(x,1)+' pts','₹'+n(x,2)][metric];
+ const groups=[...new Set(filtered.map(r=>r[group]))].map(k=>{
+  const a=total(filtered.filter(r=>r[group]===k));return {name:k,n:a[0],v:measure(a)[metric],a}
+ }).sort((a,b)=>b.v-a.v);
+ $('title').textContent=keys[group]+' comparison';
+ stats('stats',[['Shopping events',n(count)],['Abandoned',n(100*lost/count,1)+'%'],['Purchases',n(count-lost)]]);
+ const max=metric===0?100:groups[0].v;
+ $('bars').innerHTML=groups.map(g=>'<div class="barRow"><div class="row"><b>'+g.name+'</b><span>'+value(g.v)+'</span></div><div class="track"><div style="width:'+(100*g.v/max)+'%"></div></div></div>').join('');
+ const small=groups.some(g=>g.n<50),base=measure(total(filtered))[metric];
+ $('takeaway').textContent=groups[0].name+' ranks highest at '+value(groups[0].v)+' across '+n(groups[0].n)+' events. '+(metric===1?'The selection accounts for '+n(units)+' units in total.':'Across the selection, the average is '+value(base)+'.')+(small?' Some groups have fewer than 50 events. Compare cautiously.':'');
+ const head=[keys[group],'Events','Abandoned','Rate (%)','Purchases','Units','Mean basket (INR)','Mean minutes','Mean points','Mean discount (INR)'];
+ const data=groups.map(g=>{const [c,l]=g.a,m=measure(g.a);return [g.name,c,l,m[0].toFixed(2),c-l,...m.slice(1).map((v,i)=>i?v.toFixed(2):v)]});
+ table('detail',head,data);
+ csv=[['Case data','2023','View',view?'Checkout':'Shopping'],...filters.map(e=>[keys[e.dataset.index],e.value]),head,...data]
+}
+const summary=total(retail.tables[0]);
+$('analysis').textContent=n(summary[1])+' of '+n(summary[0])+' events ended in abandonment ('+n(100*summary[1]/summary[0],1)+'%). A recovery test has a clear audience. The data cannot tell us why those shoppers left.';
+[...$('slice').children].forEach((b,i)=>b.onclick=()=>setView(i));
+$('group').onchange=setFilters;$('metric').onchange=draw;
+$('reset').onclick=()=>{$('filters').querySelectorAll('select').forEach(e=>e.value='');draw()};
+$('csv').onclick=()=>saveCSV('dataverse-segments',csv);
+setView(0);
+compactPanel('Filters',()=>dimensions[view][+$('group').value]);
+</script>
+</body>
+</html>
