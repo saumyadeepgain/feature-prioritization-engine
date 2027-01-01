@@ -17,28 +17,43 @@ const notes=[
   ['Retrieval · benchmark','rag','RAGBench contains 30 sample questions across finance, biomedicine and law in this study. Their associated documents serve as approximate relevance labels.']
 ];
 function ask(){
- const text=$('q').value.trim(),custom=$('sources').value.trim()
+ const text=$('q').value.trim(),custom=$('sources').value.trim(),method=$('method').value
+ const citations=$('citations');citations.replaceChildren()
+ if(!text||text.length>250||custom.length>30000){
+   $('outcome').textContent='No answer';$('answer').textContent='Use 1–250 question characters and up to 30,000 source characters.';
+   $('decisionDetail').textContent='Input was not searched.';$('nDocs').textContent='';return
+ }
  const docs=custom?custom.split(/\n\s*\n+/).map((t,i)=>['Source '+(i+1),null,t]):notes
  $('nDocs').textContent=docs.length+' sources'
- const corpus=EvidenceReader.prepare(docs.map(n=>n[2])),neural=$('method').value!=='lex'
- const results=EvidenceReader.search(corpus,text,$('method').value==='strict'?{...ragWeights,threshold:ragWeights.strict}:ragWeights)
- if(!neural)results.rows.sort((a,b)=>b.lexical-a.lexical)
- const top=neural?results.answer:results.rows[0]
- const citations=$('citations');citations.replaceChildren()
+ const corpus=EvidenceReader.prepare(docs.map(n=>n[2])), gated=['balanced','v2strict','recall'].includes(method),neural=method!=='lex'
+ const policy=method==='v2strict'?'strict':method
+ let results,top
+ if(gated){
+  results=SelectiveReader.search(corpus,text,ragWeights,selectiveWeights,policy)
+  top=results.answer
+ }else{
+  results=EvidenceReader.search(corpus,text,method==='strict'?{...ragWeights,threshold:ragWeights.strict}:ragWeights)
+  if(!neural)results.rows.sort((a,b)=>b.lexical-a.lexical)
+  top=neural?results.answer:results.rows[0]
+ }
+ const same=(a,b)=>a&&b&&a.doc===b.doc&&a.start===b.start&&a.end===b.end
  results.rows.slice(0,3).forEach((r,i)=>{
    const [title,page,passage]=docs[r.doc],block=document.createElement('div')
    block.className='cite'
-   const a=document.createElement(page?'a':'b')
+   const selected=same(top,r),a=document.createElement(page?'a':'b')
    if(page)a.href=page+'.html'
-   a.textContent='['+(i+1)+'] '+title+' · '+(neural?r.score:r.lexical).toFixed(2)
+   const score=gated?r.rankScore:neural?r.score:r.lexical
+   a.textContent=(selected?'['+(i+1)+'] SELECTED · ':'Candidate '+(i+1)+' · ')+title+' · '+score.toFixed(2)
    const p=document.createElement('p'),mark=document.createElement('mark')
+   if(passage.slice(r.start,r.end)!==r.text)throw new Error('Citation mismatch')
    mark.textContent=r.text
    p.append(passage.slice(Math.max(0,r.start-70),r.start),mark,passage.slice(r.end,r.end+70))
    block.append(a,p);citations.append(block)
  })
  if(!results.rows.length)citations.textContent='No note matched this question.'
- $('outcome').textContent=top?(neural?'Neural':'Lexical')+' · Source excerpt · [1]':'No supporting note'
- $('answer').textContent=top?top.text:'Add more context or try a more specific question.'
+ $('outcome').textContent=top?(gated?'Confidence-gated':neural?'Prior neural':'Lexical')+' · Selected source excerpt · [1]':'Abstained · No selected citation'
+ $('answer').textContent=top?top.text:'No candidate met the evidence rule. Add more context or try a more specific question.'
+ $('decisionDetail').textContent=gated?(results.rows.length?'Gate score '+results.confidence.toFixed(3)+' · required '+selectiveWeights.thresholds[policy].toFixed(3)+'. This is a ranking signal, not a guarantee.':'No lexical candidate. No model-based claim was made.'):(neural?'Previous neural comparator. Its confidence is a rank score.':'Ungated lexical comparator; it can accept unrelated excerpts.')
 }
 $('method').onchange=ask
 $('query').onsubmit=e=>{e.preventDefault();ask()};
@@ -52,3 +67,13 @@ function benchmark(){
 $('offline').innerHTML=table(['Mode','Recall@5','Errors'],Object.entries(data.offline).map(([name,o])=>[name.replace('_',' + '),pct(o['recall@5'].mean),o.errors]));
 $('domain').onchange=benchmark;
 ask();benchmark();
+
+if(typeof selectiveStudy!=='undefined'){
+ const rows=selectiveStudy.methods
+ const names=[['prior-default','Prior neural'],['prior-strict','Prior strict'],['new-balanced','New balanced'],['new-strict','New strict'],['new-recall','New higher coverage']]
+ $('selectiveMetrics').innerHTML=table(['Operating point','Supported / 5,928','Rejected / 5,945','Precision among accepted'],names.map(([id,label])=>[label,rows[id].supported+' ('+pct(rows[id].support_recall)+')',rows[id].rejected_unsupported+' ('+pct(rows[id].unsupported_rejection)+')',pct(rows[id].accepted_precision)]))
+ if(typeof contextualStudy!=='undefined'){
+  const baseline=contextualStudy.test.prior_default,m=contextualStudy.test.contextual
+  $('contextualMetrics').textContent='Optional separate local contextual span reader (imported pretrained TinyRoBERTa ONNX, not browser deployment): on 200 paired sampled dev questions after article-disjoint 120-question calibration, answerable token F1 '+num(baseline.answerable_token_f1)+' → '+num(m.answerable_token_f1)+', unsupported rejection '+pct(baseline.unsupported_rejection)+' → '+pct(m.unsupported_rejection)+'. The imported checkpoint was previously evaluated on dev; this is not an independent generalisation benchmark.'
+ }
+}

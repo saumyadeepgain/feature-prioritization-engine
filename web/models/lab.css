@@ -113,3 +113,10 @@ form input{flex:1;min-width:0;width:100%}
 @media(max-width:365px){nav{gap:8px;font-size:12px}.value{font-size:20px}.lab>section,.lab>aside{padding:15px}h1{font-size:38px}.legend{gap:10px}.switch button{font-size:13px}.plot .line{flex-wrap:wrap}.big{font-size:34px}th{font-size:9px;letter-spacing:0}.casepick select{padding-inline:6px}}
 .plot form input,.plot form button{color:var(--text)}.plot form button{color:var(--a);background:var(--light);border-color:var(--light)}.plot form button:hover{background:#fff}.vision .matrix{margin-top:16px}#repeats{margin-top:14px}.actions a[href^="https"]::after{content:" →"}.rag .audit{row-gap:25px}
 .update{background:var(--card);border-left:4px solid var(--a);padding:clamp(16px,3vw,32px);margin:20px 0;border-radius:0 18px 18px 0}.update h2{margin:10px 0}.update p{max-width:88ch;line-height:1.55}.update a,.update summary{color:var(--a);font-weight:650}.update a{display:inline-block;margin-top:10px}.update table{min-width:560px}.update details{margin-top:12px}.cite mark{background:#fae6ac}#method{max-width:100%}#sources{box-sizing:border-box}
+/* January RAG benchmark: preserve readable columns without page overflow. */
+.rag #selectiveMetrics{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.rag #selectiveMetrics:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.rag #method{max-width:100%}
+.rag .plot #method{background:#fff;color:#162c48}
+.rag .plot details>summary{color:var(--light)}
+.rag .plot #decisionDetail{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin-top:10px;color:#dce7f5}
