@@ -4,44 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CareSignal · Saumyadeep Gain</title>
-<meta name="description" content="Five cases are waiting at the start of a shift. Check the evidence, resolve a hold or request a callback from the member view. Follow who owns each handoff.">
+<meta name="description" content="A fictional administrative care coordination simulation with accountable handoffs, contact permission and optional self-administered task evaluation. No patient data or clinical advice.">
 <link rel="stylesheet" href="assets/cases.css">
-<style>.controls{margin-bottom:16px}.stack button{padding:11px 14px}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}.facts div{border-top:1px solid var(--line);padding-top:10px}.facts b{display:block;font-size:16px}.evidence{background:#f4f6f5;border-radius:6px;padding:16px}.evidence p+p{margin-top:8px}#notice:not(:empty){margin-top:13px;color:var(--accent)}.calculator{background:white;border:1px solid var(--line);border-radius:10px;padding:20px}.calculator label{margin:14px 0}.calculator input{width:100%;accent-color:var(--accent);cursor:pointer}.pair>*{min-width:0}#work h2{margin-top:25px}#work ol{padding-left:20px;font-size:14px}@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.stack button{padding:8px}.controls{align-items:flex-start}.actions button{font-size:13px;padding:9px}.controls>button{font-size:13px;padding:7px 9px}.aside h3{font-size:19px}.stack button b{font-size:13px}}#mobile-case{display:none}
-@media(max-width:760px){
- #cases,#caseHelp,#sideLabel{display:none}
- #mobile-case{display:block;width:100%;margin:0}
- #queueHeading{font-size:15px;margin:0 0 7px}
- .controls{gap:7px;align-items:center}.controls>button{border:0;color:var(--accent);background:none;padding:3px;min-height:27px;text-decoration:underline;text-underline-offset:4px}
- .controls .actions button{font-size:13px;padding:8px}
- .facts{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
- .facts b{font-size:14px}
- .facts small{font-size:13px}
- .aside{padding:13px 16px}
-}
-</style>
+<link rel="stylesheet" href="assets/caresignal-lab.css">
 </head>
 <body class="caresignal">
 <header><a href="../index.html" class="brand"><i>SG</i> Saumyadeep Gain</a><a href="../work.html">← All projects</a></header>
 <main>
-<div class="intro"><div><div class="kicker">HiLabs · APM product case study</div><h1>Care<em>Signal</em></h1></div><div><p>Five cases are waiting at the start of a shift. Check the evidence, resolve a hold or request a callback from the member view. Follow who owns each handoff.</p><p class="small">Interactive reconstruction · Fictional cases only · No clinical advice</p></div></div>
+<div class="intro"><div><div class="kicker">HiLabs · APM product case study</div><h1>Care<em>Signal</em></h1></div><div><p>Explore the fictional workbench: review source conflicts, transfer accountability, handle expired offers and practise consent withdrawal. The member and team views reflect the same synthetic queue.</p><p class="small">Interactive product reconstruction · No real patient data · No clinical advice</p></div></div>
 <noscript>Enable JavaScript to interact with this case study.</noscript>
-<section aria-label="Care coordination simulation">
-<div class="row controls"><div class="actions" id="role"><button aria-pressed="true">Nurse workbench</button><button aria-pressed="false">Member companion</button></div><button id="restart">Reset simulation</button></div>
+<section aria-label="Care coordination simulation" class="care-lab">
+<div class="safety-strip"><strong>Fictional administrative exercise.</strong> Every case, time and action is preset. Nothing is sent; state stays in this tab unless you choose to export a local test result. Not a clinical tool, escalation protocol or measured pilot.</div>
+<details class="session">
+ <summary>Run a timed usability test <span class="small">Optional · local only</span></summary>
+ <div class="trial-grid">
+  <div>
+   <label for="trialTask">Choose a preset task</label><select id="trialTask"></select>
+   <p class="small space" id="trialGoal"></p>
+  </div>
+  <div>
+   <p class="small">By choosing Start test you consent to a local recording of elapsed seconds, accepted workflow steps, rejected attempts and an optional ease rating. Start resets only the fictional queue. No free text, names, clinical information or network requests. Stop or withdraw at any time. Withdrawal cannot erase files you already downloaded.</p>
+   <div class="actions space"><button class="solid" id="beginTrial">Start test</button><button id="stopTrial" disabled>Stop here</button><button id="withdrawTrial" disabled>Withdraw &amp; erase</button></div>
+  </div>
+ </div>
+ <div class="row trial-feedback"><p role="status" id="trialStatus" class="small">No session is being recorded.</p><strong id="trialElapsed" aria-label="Elapsed test time"></strong></div>
+ <div id="trialRating" hidden>
+  <label for="trialEase">Ease rating (optional)</label><select id="trialEase"><option value="">No rating</option><option value="1">1 · Very difficult</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option value="7">7 · Very easy</option></select>
+  <button id="trialExport">Export local result</button>
+  <p class="small">No export occurs automatically. Results describe a self-administered fictional exercise, not a nurse pilot or clinical validation.</p>
+ </div>
+</details>
+<div class="row controls"><div class="actions" id="role" role="group" aria-label="Simulation view"><button aria-pressed="true">Nurse workbench</button><button aria-pressed="false">Member companion</button></div><button id="restart">Reset simulation</button></div>
+<div class="lab-clock" aria-label="Fictional shift clock">
+ <div><div class="kicker">Exercise clock · <span id="shiftLabel"></span></div><strong id="clock"></strong><p class="small">Illustrative shift boundary at 08:30 and 15-minute handoff offers; not real service or safety thresholds.</p></div>
+ <div class="actions" id="advanceClock"><button data-minutes="5">+5 min</button><button data-minutes="15">+15 min</button><button data-minutes="30">+30 min</button></div>
+</div>
+<div class="queue-metrics" aria-label="Current fictional queue counts" id="queueMetrics"></div>
 <div class="panel">
-<div class="aside">
-<div class="kicker" id="sideLabel"></div><h3 id="queueHeading"></h3>
-<select aria-label="Select a fictional case" id="mobile-case"></select><div class="stack" id="cases"></div>
-<p class="small space" id="caseHelp"></p>
+ <div class="aside">
+  <div class="kicker" id="sideLabel"></div><h3 id="queueHeading"></h3>
+  <select aria-label="Select a fictional case" id="mobile-case"></select><div class="stack" id="cases"></div>
+  <p class="small space" id="caseHelp"></p>
+ </div>
+ <div class="main">
+  <div id="work"></div>
+  <p role="status" id="notice" class="small"></p>
+ </div>
 </div>
-<div class="main"><div id="work"></div>
-<p role="status" id="notice" class="small"></p>
-</div>
-</div>
-<p class="small space">This browser simulation has no connection to a real care team. It uses preset actions only, sends nothing and clears on reload. Both views share the same simulated state.</p></section>
+<p class="small space">Reload clears the state and any test record. The simulation shows actor and ownership rules but has no authentication, real roster, persistence, actual routing or clinical escalation. The illustrative alerts never contact anyone or automatically transfer responsibility.</p>
+</section>
 <section class="block pair"><div>
 <div class="kicker">02 / Product requirements</div><h2>Every handoff needs an owner.</h2><p>The case brief describes a nurse juggling 48 active cases, six discharge alerts and several separate systems. The first release brings conflicting facts into one queue and gives a member a way to request help.</p>
-<p>In the proposed workflow, a named nurse keeps responsibility until a receiving colleague accepts. A timeout puts the request back with the nurse. Closure requires a reviewed note.</p>
-<div class="actions space"><a href="assets/CareSignal-PRD.md" class="button" download>↓ Product requirements</a></div></div>
+<p>In the proposed workflow, responsibility remains with the current owner until a receiving colleague accepts. An expired offer or shift boundary creates a fictional review alert but never changes ownership automatically. Closure requires a reviewed preset note and resolved requests.</p>
+<div class="actions space"><a href="assets/CareSignal-PRD.md" class="button" download>↓ Product requirements</a><a href="assets/CareSignal-Usability-Protocol.md" class="button" download>↓ Usability protocol</a></div></div>
 <div><h3>Release criteria</h3>
 <details open><summary>Safety and verification</summary><p>Quarantine uncertain identities, hold unapproved channels and require a fresh proxy check. Keep source times and conflicting facts visible until an authorised reviewer resolves them.</p></details>
 <details><summary>Accessible member contact</summary><p>Support a staffed callback as an alternative to an app. Before enabling reminders, establish a verified contact channel and capture opt-in. Patient responses remain clearly marked as self-reports.</p></details>
@@ -51,111 +66,17 @@
 <section class="block">
 <div class="kicker">03 / Pilot evaluation</div><h2>How much time could return to members?</h2>
 <div class="pair">
-<div><p>Run a 90-day pilot with one plan and 10–12 nurses. Begin with shadowing, roll out in stages and keep a comparison group where possible. Track whether documentation time falls without increasing dropped requests.</p>
+<div><p>Proposed (not conducted): a 90-day pilot with one plan and 10–12 nurses, subject to organisational approval and clinical/privacy review. Begin with shadowing and a comparison group where feasible. No participant was recruited or contacted for this portfolio. Track whether documentation time falls without increasing dropped requests.</p>
 <div class="scroll"><table><thead><tr><th>Measure</th><th>Review each week</th></tr></thead><tbody><tr><td>Preparation</td><td>Median minutes per case</td></tr><tr><td>Handoffs</td><td>Accepted / requested</td></tr><tr><td>Member access</td><td>Closure by channel</td></tr><tr><td>Safety</td><td>Wrong recipients or lost alerts</td></tr></tbody></table></div></div>
 <div class="calculator">
 <h3>Capacity scenario</h3>
 <label><span class="row">Nurses <output id="rnLabel"></output></span><input id="rn" type="range" min="10" max="12" step="1" value="10" aria-label="Number of nurses"></label>
 <label><span class="row">Minutes saved per shift <output id="minLabel"></output></span><input id="mins" type="range" min="0" max="60" step="5" value="20" aria-label="Minutes saved per shift"></label>
 <label><span class="row">Shifts per nurse <output id="daysLabel"></output></span><input id="days" type="range" min="30" max="65" step="1" value="60" aria-label="Shifts worked per nurse"></label>
-<p class="note" id="capacity" role="status"></p><p class="small">Nurses × shifts × minutes ÷ 60. These are hypothetical hours. A pilot would need to measure how staff actually use the time.</p>
+<p class="note" id="capacity" role="status"></p><p class="small">Nurses × shifts × minutes ÷ 60. These are hypothetical hours, not savings. A pilot would need to measure how staff actually use the time.</p>
 </div></div></section>
 </main>
 <footer><a href="../work.html">← All projects</a><a href="dataverse.html">Next case · DataVerse →</a></footer>
 <script src="assets/cases.js"></script>
-
-<script>
-const cases=[
- {title:'Discharge review',id:'A01',summary:'Two documents disagree about the discharge plan. The team needs to check the source records.',flag:'Review today',source:'Discharge summary',time:'07:10',received:'07:26',detail:'The latest clinic record differs from the discharge summary. Neither entry can resolve the conflict automatically.',next:'Record a completed source check by an authorised reviewer.',action:'Confirm source check',channel:'Voice callback',member:'There is a question about the records from your latest visit.'},
- {title:'Access follow-up',id:'A02',summary:'A previous access survey may be out of date. A recent update is missing.',flag:'Follow-up',source:'Access survey',time:'3 months ago',received:'3 months ago',detail:'A past transport concern is on file. There is no recent response confirming whether the concern still applies.',next:'Check whether the record still reflects the member’s needs.',action:'Confirm access review',channel:'Secure inbox',member:'The team is checking whether you want help reaching an appointment.'},
- {title:'Identity check',id:'A03',summary:'Two records are a possible match. A message could go to the wrong person.',flag:'Identity hold',hold:true,source:'Admission feed',time:'Friday 13:00',received:'07:45',detail:'The incoming event could belong to either of two records. Contact details stay hidden. The prototype simulates an authorised identity verification.',next:'Keep the records separate while the identity team checks the match.',action:'Simulate identity clearance',channel:'Verified voice',member:'Your account needs a verification check.'},
- {title:'Safe contact',id:'A04',summary:'The listed number is disconnected. Permission to send texts is unknown.',flag:'Consent hold',hold:true,source:'Call log',time:'Friday 15:05',received:'Friday 15:06',detail:'No verified SMS consent is available. Simulate a separate contact check and permission for a voice call.',next:'Record the verified voice channel without granting permission to text.',action:'Simulate voice consent',channel:'Voice only',member:'Your contact preference needs to be confirmed.'},
- {title:'Caregiver access',id:'A05',summary:'A caregiver’s permission expired. Sharing remains paused during review.',flag:'Proxy hold',hold:true,source:'Permissions register',time:'Sunday 18:00',received:'Sunday 18:00',detail:'A new authorisation is required before proxy access. This example continues with the verified member only.',next:'Verify the member directly. Keep proxy access off.',action:'Confirm member-only access',channel:'Member only',member:'Your representative’s permission is being checked.'}
-];
-const blank=()=>cases.map(c=>({verified:false,phase:'open',question:false,log:['Case opened · Assigned nurse']}));
-let state=blank(),index=0,member=false;
-const owner=s=>s.phase==='accepted'?'Support nurse':'Assigned nurse';
-function status(c,s){
- if(s.phase==='closed')return 'Closed';
- if(s.phase==='pending')return 'Awaiting acceptance';
- if(s.phase==='accepted')return 'Accepted';
- if(!s.verified&&c.hold)return c.flag;
- if(s.question)return 'Callback requested';
- return s.verified?'Verified':c.flag
-}
-function draw(message=''){
- const c=cases[index],s=state[index],blocked=c.hold&&!s.verified;
- [...$('role').children].forEach((b,j)=>b.setAttribute('aria-pressed',member===!!j));
- $('sideLabel').textContent=member?'01 / Simulation control':'01 / Monday · 08:00';
- $('queueHeading').textContent=member?'Choose a demo profile':state.filter(x=>x.phase!=='closed').length+' open cases';
- $('cases').innerHTML=cases.map((item,j)=>'<button data-profile="'+j+'" aria-pressed="'+(j===index)+'"><b>'+(member?'Member '+item.id:item.id+' · '+item.title)+'</b><span>'+(member?'Fictional profile':status(item,state[j]))+'</span></button>').join('');
- $('mobile-case').innerHTML=cases.map((item,j)=>'<option value="'+j+'">'+(member?'Member '+item.id:item.id+' · '+item.title)+'</option>').join('');
- $('mobile-case').value=String(index);
- $('caseHelp').textContent=member?'Switch between fictional profiles to try the companion. A real member would only see their own details.':'The nurse remains responsible until a colleague accepts. Check the evidence before handing off.';
- let html='';
- if(member){
-    html='<div class="row"><h3>Member '+c.id+'</h3><span class="tag">My requests</span></div>';
-    if(blocked)html+='<h2>Verification needed</h2><p>Access is paused while the team checks your account. In this simulation, open the nurse workbench to complete the verification step.</p>';
-    else {
-       html+='<h2>'+ (s.phase==='closed'?'Review complete':s.question?'Request received':'Your follow-up')+'</h2><p>'+c.member+'</p>';
-       html+='<p class="note">'+(s.phase==='closed'?'The care team has signed off this review.':s.question?'The '+owner(s).toLowerCase()+' has your request for a call.':'You can ask a member of the team to contact you.')+'</p>';
-       if(!s.question)html+='<div class="actions space"><button class="solid" data-act="ask">Request a callback</button></div>';
-    }
-    html+='<p class="small space">Practice mode only. No call will be made.</p><div class="actions space"><button data-act="nurse">View nurse workbench →</button></div>'
- }else{
-    html='<div class="row"><h3>'+c.id+' · '+c.title+'</h3><span class="tag">'+status(c,s)+'</span></div><p>'+c.summary+'</p>';
-    html+='<div class="facts"><div><small>Owner</small><b>'+owner(s)+'</b></div><div><small>Contact</small><b>'+(blocked?'Paused':c.channel)+'</b></div><div><small>Callback</small><b>'+(s.question?'Requested':'None open')+'</b></div></div>';
-    html+='<div class="evidence"><b>'+c.source+' · '+(s.verified?'Reviewed':'Needs review')+'</b><p class="small">Event '+c.time+' · Received '+c.received+'</p><p class="small">'+c.detail+'</p></div>';
-    let note='',buttons=[];
-    if(!s.verified){
-        note=c.next;buttons=[['verify',c.action]]
-    }else if(s.phase==='pending'){
-        note='The support nurse has not accepted yet. The assigned nurse still owns this case.';buttons=[['accept','Simulate acceptance'],['timeout','Simulate timeout']]
-    }else if(s.phase==='closed'){
-        note='Review signed by '+s.closedBy.toLowerCase()+'. A new callback request will reopen this case.';buttons=[['member','See member view']]
-    }else if(s.question){
-        note='Callback requested. Record a simulated response before closure.';buttons=[['answer','Record callback completed']]
-    }else{
-        note='The source check is complete. Review the note before signing.';buttons=[['close','Sign note & close']]
-    }
-    if(s.verified&&s.phase==='open')buttons.push(['handoff','Request handoff']);
-    html+='<p class="space">'+note+'</p>';
-    if(s.verified&&s.phase!=='pending'&&!s.question)html+='<div class="small note"><b>'+(s.phase==='closed'?'Signed note':'Draft for sign-off')+'</b> · '+c.source+' checked. Contact route confirmed for this scenario. '+(s.answered?'Callback completed.':'No outstanding request.')+'</div>';
-    html+='<div class="actions space">'+buttons.map(([k,v],i)=>'<button class="'+(i?'':'solid')+'" data-act="'+k+'">'+v+'</button>').join('')+'</div>';
-    html+='<details><summary>Activity log · '+s.log.length+(s.log.length===1?' event':' events')+'</summary><ol>'+s.log.map(l=>'<li>'+l+'</li>').join('')+'</ol></details>'
- }
- $('work').innerHTML=html;
- $('notice').textContent=message;
-}
-$('mobile-case').onchange=e=>{index=+e.target.value;draw()};
-$('cases').onclick=e=>{const item=e.target.closest('button');if(item){index=+item.dataset.profile;draw();$('cases').children[index].focus({preventScroll:true})}};
-[...$('role').children].forEach((b,i)=>b.onclick=()=>{member=!!i;draw()});
-$('restart').onclick=()=>{member=false;index=0;state=blank();draw('Simulation reset.')};
-$('work').onclick=e=>{
- const k=e.target.dataset.act;if(!k)return;
- const s=state[index],c=cases[index];let event='';
- switch(k){
- case 'nurse':member=false;break;
- case 'member':member=true;break;
- case 'verify':s.verified=true;event='Authorised check recorded';break;
- case 'ask':if(c.hold&&!s.verified)return;if(s.phase==='closed')s.phase='open';s.question=true;s.answered=false;event='Member requested a callback';break;
- case 'answer':s.question=false;s.answered=true;event='Callback completed';break;
- case 'handoff':s.phase='pending';event='Support requested. Original owner retained';break;
- case 'accept':s.phase='accepted';event='Support nurse accepted responsibility';break;
- case 'timeout':s.phase='open';event='Request timed out. Assigned nurse alerted';break;
- case 'close':if(!s.verified||s.question||s.phase==='pending')return;s.closedBy=owner(s);s.phase='closed';event='Note signed by '+s.closedBy.toLowerCase();break;
- }
- if(event)s.log.push(event);
- draw(event?event+' · Simulation only':'');
- $('work').querySelector('button')?.focus({preventScroll:true})
-};
-function capacity(){
- const [a,b,c]=['rn','mins','days'].map(id=>+$(id).value);
- $('rnLabel').textContent=a;$('minLabel').textContent=b+' min';$('daysLabel').textContent=c;
- $('capacity').textContent=n(a*b*c/60,1)+' hours potentially available for member contact.'
-}
-['rn','mins','days'].forEach(id=>$(id).oninput=capacity);
-draw();capacity();
-</script>
-<script src="../session.js"></script></body>
-</html>
+<script src="assets/caresignal-engine.js"></script>
+<script src="assets/caresignal-ui.js"></script></body></html>

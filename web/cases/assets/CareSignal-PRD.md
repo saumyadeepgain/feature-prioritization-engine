@@ -17,7 +17,7 @@ An assigned nurse must reconcile records across several tools before speaking wi
 | P0 | Source history | The nurse can distinguish event time from receipt time and identify every unresolved source conflict. A fresh entry never silently overwrites an existing fact. |
 | P0 | Identity, consent and proxy | Block sensitive content and outbound contact when verification is missing. An expired proxy remains excluded after direct member access is restored. |
 | P0 | Member access | A verified member can request human follow-up. Repeated requests are deduplicated. A new request after closure reopens a tracked item. |
-| P0 | Ownership | An offered transfer retains the current owner. Acceptance changes ownership exactly once. Timeout alerts the current owner and triggers a named backup process. |
+| P0 | Ownership | An offered transfer retains the current owner. Acceptance changes ownership exactly once. Timeout records a fictional alert against the current owner. Real backup procedures remain a future requirement. |
 | P0 | Closure | A nurse must check evidence, address open requests and sign a note. A timestamped audit trail identifies the actor and transition. |
 | P1 | Alternative channels | Provide equivalent support through staffed voice and accessible text where consent permits. Offer interpreter support. A member can withdraw permission. |
 | P1 | Reminder loop | Use only verified instructions. Record acknowledgements as self-reports and retain a direct route to staff. |
@@ -41,7 +41,7 @@ An assigned nurse must reconcile records across several tools before speaking wi
 | A04 | Confirm the voice channel. | Only the verified voice route becomes available. |
 | A05 | Restore member-only access, then transfer the case. | No proxy permission is granted. A receiving nurse must accept the transfer. |
 
-The browser demo simulates a successful verification with one button and a transfer with one eligible recipient. It stores events in memory only. Deployment would require independent authentication, secure persistent logs, conflict handling for simultaneous actions, roster checks, real timeout processing, access testing and clinical approval. No live reminders, record integrations, free-text inputs or AI engine are enabled.
+The browser demo simulates a successful verification with one button and permits offers to named fictional team roles. The clock starts at 08:00, crosses an illustrative shift boundary at 08:30, and expires offers at 15 simulated minutes; these values are arbitrary fixture settings, not clinical or service thresholds. A timed offer never removes the current owner before accepted transfer. A consent withdrawal retains the outstanding request while blocking contact completion. Acknowledgement retains an overdue indicator. Closure requires a reviewed note, no pending transfer or callback and acknowledged review alerts. It stores events in memory only. Deployment would require independent authentication, secure persistent logs, conflict handling for simultaneous actions, roster checks, real timeout processing, access testing and clinical approval. No live reminders, record integrations, free-text inputs or AI engine are enabled.
 
 ## Proposed 90-day pilot
 
@@ -61,3 +61,7 @@ The capacity calculator estimates hours as nurses × shifts × minutes saved per
 ## Decision
 
 Expand only if staff can demonstrate shorter preparation time, no unresolved safety issues and no material decline in service by channel. Agree thresholds and a response protocol with operations and clinical leads before enrolment. Keep clinical judgments and final actions with qualified staff throughout.
+
+## Synthetic evaluation
+
+See [CareSignal usability protocol](CareSignal-Usability-Protocol.md). Three built-in tasks score accepted state transitions independently of clicks; an optional result export contains no free text or names. Automated tests exercise deterministic fictional scenarios only, not human usability performance.
