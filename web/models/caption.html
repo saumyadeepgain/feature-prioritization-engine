@@ -8,8 +8,8 @@
 <header><a class="brand" href="../work.html" aria-label="Back to Saumyadeep Gain’s work"><span class="stamp">sg</span><span>Saumyadeep Gain</span></a><nav aria-label="Other model demos"><a href="vision.html" >Faces</a><a href="speech.html" >Speech</a><a href="caption.html" aria-current="page">Captions</a><a href="rag.html" >Retrieval</a></nav></header>
 <main>
 <div class="intro"><div><div class="kicker">Multimodal learning  /  ResNet-50 + Transformer</div><h1>A caption, <em>word by word</em></h1><p>Choose a generated word to see how the decoder distributed attention across the image. Compare all 96 held-out captions.</p></div>
-<div class="aside"><strong>Flickr8k pilot</strong><p>The map uses actual decoder weights on a 4 × 4 grid. The underlying photographs and human captions stay out of the demo.</p></div></div>
-<noscript>Enable JavaScript for the interactive results. All calculations run in this browser.</noscript>
+<div class="aside"><strong>Flickr8k · four epochs</strong><p>The map uses actual decoder weights on a 4 × 4 grid. The underlying photographs and human captions stay out of the demo.</p></div></div>
+<section class="update"><div class="kicker">Expanded / Same 96 held-out images</div><h2>How did the expanded training set perform?</h2><p>Training grew from 320 to 832 distinct photographs, with five descriptions each. BLEU-4 rose from 0.089 to 0.113, CIDEr-D from 0.184 to 0.332 and ROUGE-L from 0.334 to 0.391. The captions below come from the updated decoder. Word overlap cannot establish visual accuracy.</p><a href="caption-results.json">Explore the new predictions →</a></section><noscript>Enable JavaScript for the interactive results. All calculations run in this browser.</noscript>
 <div class="lab"><section class="plot">
 <div class="line"><span class="plotkey">Generated caption</span><span class="small" id="num"></span></div>
 <div class="tok" id="tokens" role="group" aria-label="Caption tokens"></div>
@@ -24,7 +24,7 @@
 <div class="note" id="diagnosis"></div></aside></div>
 <div class="audit">
 <section><div class="kicker">Study notes</div><h2>Reading an attention map</h2><p>Each square corresponds to one part of a 128 × 128 image. Brighter cells have higher weights for the selected token. Attention alone cannot establish which object a word describes.</p>
-<p>This small pilot trains a two-layer decoder with 128-dimensional embeddings and four heads on a frozen ImageNet encoder. It uses 320 images for training and 64 for validation. Greedy decoding stops at the end token or 18 words. An &lt;unk&gt; token marks a word outside the training vocabulary.</p>
+<p>This small pilot trains a two-layer decoder with 128-dimensional embeddings and four heads on a frozen ImageNet encoder. It uses 832 images for training and 64 for validation. Greedy decoding stops at the end token or 18 words. An &lt;unk&gt; token marks a word outside the training vocabulary.</p>
 <div class="actions"><a href="https://github.com/saumyadeepgain/multimodal-image-captioning">Base repository</a><a href="https://huggingface.co/datasets/jxie/flickr8k">Flickr8k</a></div>
 </section><aside><div class="kicker">Corpus scores · 96 test images</div><div id="baseline"></div>
 <p class="fine" id="repeats"></p><div id="more"></div><div class="actions"><a href="caption-results.json" download>Download results ↓</a></div></aside>

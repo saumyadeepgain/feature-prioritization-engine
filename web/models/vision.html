@@ -9,7 +9,7 @@
 <main>
 <div class="intro"><div><div class="kicker">Computer vision  /  DenseNet-121</div><h1>Where to <em>draw the line</em></h1><p>Change the detection threshold to see how often a classifier confuses real photographs with generated faces.</p></div>
 <div class="aside"><strong>128 unseen images</strong><p>64 photographs and 64 StyleGAN images. The page uses stored scores and contains no portraits.</p></div></div>
-<noscript>Enable JavaScript for the interactive results. All calculations run in this browser.</noscript>
+<section class="update"><div class="kicker">New experiment / Transfer test</div><h2>Why the second dataset matters</h2><p>A frequency-based classifier trained on 4,096 images scored 69.34% on 1,024 unseen images from the same corpus. On 1,024 DeepFakeFace examples it scored 48.14%, missing 502 of 512 generated images. A second model trained on both sources reached 65.53% and 74.12% on fresh, separate 1,024-image tests. The second result measures mixed-source training, not unseen-source transfer. Different samples preclude a direct comparison with the 128-image pilot below. Do not use these scores to authenticate an image.</p><a href="vision-upgrade.json">First model results →</a> · <a href="mixed.json">Mixed training results →</a></section><noscript>Enable JavaScript for the interactive results. All calculations run in this browser.</noscript>
 <div class="lab"><section class="plot" aria-label="Score histogram">
 <div class="line"><span class="plotkey">Generated-face score</span><span class="small">20 bins</span></div>
 <div id="hist"></div>

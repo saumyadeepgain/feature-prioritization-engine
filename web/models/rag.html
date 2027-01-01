@@ -8,14 +8,16 @@
 <header><a class="brand" href="../work.html" aria-label="Back to Saumyadeep Gain’s work"><span class="stamp">sg</span><span>Saumyadeep Gain</span></a><nav aria-label="Other model demos"><a href="vision.html" >Faces</a><a href="speech.html" >Speech</a><a href="caption.html" >Captions</a><a href="rag.html" aria-current="page">Retrieval</a></nav></header>
 <main>
 <div class="intro"><div><div class="kicker">Retrieval  /  Agentic RAG evaluation</div><h1>Trace the <em>evidence</em></h1><p>Ask a question about these four model studies. The browser ranks the project notes, selects a supporting sentence and shows its source.</p></div>
-<div class="aside"><strong>Two separate evaluations</strong><p>Try a local BM25 search here. Below, compare retrieval and cited answers on 30 sample RAGBench questions.</p></div></div>
+<div class="aside"><strong>Two separate evaluations</strong><p>Run a trained neural reranker locally or compare it with lexical search. Below, compare retrieval and cited answers on 30 sample RAGBench questions.</p></div></div>
 <noscript>Enable JavaScript for the interactive results. All calculations run in this browser.</noscript>
 <div class="lab"><section class="plot">
 <div class="line"><span class="plotkey">Search the studies</span><span class="small" id="nDocs"></span></div>
+<details><summary>Use your own notes</summary><p>Paste up to 30,000 characters. Separate sources with a blank line. Text stays in this tab. Clear the box to use the portfolio notes.</p><textarea style="width:100%;font:inherit;padding:10px" id="sources" rows="6" maxlength="30000" aria-label="Source notes"></textarea></details>
+<label>Reader <select id="method"><option value="net">Neural · 22 → 32 → 12 → 1</option><option value="strict">Neural · stricter evidence</option><option value="lex">Lexical</option></select></label>
 <form id="query"><input type="search" id="q" maxlength="250" aria-label="Question about the projects" value="How many speakers were tested?" required><button type="submit">Search</button></form>
 <div class="chips" role="group" aria-label="Example questions"><button>Face model threshold</button><button>Caption references</button><button>RAG reader</button></div>
 <div class="answer" aria-live="polite"><div class="small" id="outcome"></div><p id="answer"></p></div>
-</section><aside><div class="line"><h3>Ranked evidence</h3><span class="small">BM25 score</span></div><div id="citations"></div><p class="fine">The highest-scoring sentence is copied verbatim from the top note. Queries with no matching content words return no answer.</p></aside></div>
+</section><aside><div class="line"><h3>Ranked evidence</h3><span class="small">Ranking score</span></div><div id="citations"></div><p class="fine">Scores rank evidence, not truth. Check the quote before relying on it. Unsupported questions can still return plausible text.</p></aside></div>
 <div class="audit">
 <section><div class="kicker">Study notes</div><h2>How often was the source found?</h2>
 <p>The pooled RAGBench sample contains 89 documents and ten questions in each of finance, biomedicine and law. Recall@5 measures the share of paired document IDs found among five results, averaged across questions.</p>
@@ -25,6 +27,6 @@
 <div class="line"><label for="domain" class="label">Question group</label><select id="domain"><option value="">All domains</option><option value="fin">Finance</option><option value="bio">Biomedical</option><option value="legal">Legal</option></select></div>
 <div id="report"></div><details><summary>Four offline pipeline modes</summary><div id="offline"></div><p class="fine">These end-to-end checks use the repository’s deterministic offline provider. They validate execution with hashed embeddings and heuristic answers. No hosted language model or external judge was used.</p></details><div id="more"></div><div class="actions"><a href="rag-results.json" download>Download results ↓</a></div></aside>
 </div>
-</main>
+<section class="update"><h2>How often did the reader find the evidence?</h2><p>On 5,928 answerable SQuAD 2.0 development questions the neural reader returned a sentence containing a reference answer 4,566 times (77.02%). Lexical search did so 4,499 times (75.89%). Only 441 of 5,945 unanswerable questions prompted abstention. Check every citation. The stricter mode targets a 10% false acceptance rate on training holdouts. On the development set, it answered 738 unsupported prompts (12.41%) and returned correct supporting sentences for 1,317 of 5,928 answerable questions (22.22%).</p><p>On 30 RAGBench prompts over 89 source documents the new neural reader reached 0.228 mean token F1, versus 0.245 for lexical sentences and 0.047 for the older span reader. The latter uses a different answer length and retrieval pipeline. The neural reader cited a paired document 20 times, versus 21 for lexical search.</p><p>Trained on 111,279 SQuAD questions, with validation articles excluded from fitting. The displayed results measure overlap and sentence retrieval. They do not measure factual correctness. <a href="rag-upgrade.json">Evaluation data ↗</a></p></section></main>
 <footer><a href="../work.html">← All projects</a><span>Saumyadeep Gain · Model studies</span></footer>
-<script src="rag-data.js"></script><script src="lab.js"></script><script src="rag.js"></script></body></html>
+<script src="rag-data.js"></script><script src="lab.js"></script><script src="rag-weights.js"></script><script src="rag-engine.js"></script><script src="rag.js"></script></body></html>

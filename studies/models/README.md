@@ -1,5 +1,7 @@
 # Model studies
 
+[Updated evaluation](../validation.md) · The initial pilot results below are retained for comparison. The expanded caption viewer, six-label speech study, face transfer test and live neural reader are documented here.
+
 These are small CPU experiments with the original project modules. The static web pages expose audit tools for saved test predictions. They do not accept uploads or call hosted services. The retrieval page also runs BM25 and sentence extraction on 12 project notes in the browser. The RAGBench work below runs separately in Python.
 
 ## Measured results

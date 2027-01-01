@@ -1,5 +1,7 @@
 # Opensoft synthetic replay
 
+[Updated evaluation](../validation.md) · The RP GC slides preserve the original single-step generator and LSTM snippets. This monthly reconstruction is a separate experiment.
+
 The portfolio prototype reconstructs an employee check-in project using a newly written NumPy LSTM. Names, measures, weights and records are illustrative. No original employee data, production use or validated psychological instrument is involved.
 
 ## Run
