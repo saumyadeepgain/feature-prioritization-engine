@@ -23,8 +23,8 @@
 </aside></div>
 <div class="audit">
 <section><div class="kicker">Study notes</div><h2>Each speaker stays in one split</h2><p>All 35 speakers read the same English passage. The two groups contain 18 Hindi-labelled and 17 Bengali-labelled recordings. The split keeps 21 speakers for training, six for validation and eight for testing.</p>
-<p>The pilot freezes WavLM, combines layers 6 and 9 equally and trains the attentive pooling and classification head. The other five target groups have too few archive recordings for this study. Pronunciation scoring remains unevaluated.</p>
-<div class="actions"><a href="https://github.com/saumyadeepgain/accent-detection-gop">Base repository</a><a href="https://huggingface.co/datasets/utkarsh-mujumdar/speech_accent_archive_dataset">Speech Accent Archive</a></div>
+<p>The pilot freezes WavLM, combines layers 6 and 9 equally and trains the attentive pooling and classification head. The other five target groups have too few archive recordings for this study.</p>
+<h3 style="margin:20px 0 8px">Separate pronunciation check</h3><p>The repository’s pronunciation scores had a Pearson correlation of 0.539 and a Spearman correlation of 0.539 with human ratings on 33 adult SpeechOcean762 recordings. This was a separate phoneme model with supplied reference pronunciations. Correlation alone cannot establish agreement on individual scores.</p><div class="actions"><a href="https://huggingface.co/datasets/mispeech/speechocean762">SpeechOcean762</a><a href="https://github.com/saumyadeepgain/accent-detection-gop">Base repository</a><a href="https://huggingface.co/datasets/utkarsh-mujumdar/speech_accent_archive_dataset">Speech Accent Archive</a></div>
 </section><aside><div class="kicker">Held-out results · three windows</div><div id="baseline"></div><div id="confusion"></div><p class="fine" style="margin-top:14px">The model matched two of eight labels. Always predicting either label would match four of eight. No recordings or speaker identifiers are included.</p><div id="more"></div><div class="actions"><a href="speech-results.json" download>Download results ↓</a></div></aside>
 </div>
 </main>
