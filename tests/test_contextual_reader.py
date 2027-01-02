@@ -1,9 +1,10 @@
-import os,sys,unittest
+import hashlib,os,sys,tempfile,unittest
+from unittest.mock import patch
 from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'studies/models/rag_upgrade'))
-from contextual_reader import ContextualReader,legal_span
+from contextual_reader import ContextualReader,checksum,legal_span
 class SpanTests(unittest.TestCase):
     def test_legal_outer_sum_not_independent_argmax(self):
         st=np.array([0.,0.,8.,1.,0.]);en=np.array([0.,100.,1.,9.,0.])
@@ -15,6 +16,16 @@ class SpanTests(unittest.TestCase):
         a,b,s=legal_span(st,en,[1,2,3,4,5,6],max_span_tokens=2)
         self.assertLessEqual(a,b);self.assertLess(b-a,2)
         self.assertIsNone(legal_span(st,en,[]))
+    def test_checksum_uses_portable_streaming_hash(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'fixture.bin'
+            payload=b'fixture' * 170000
+            path.write_bytes(payload)
+            self.assertEqual(checksum(path),hashlib.sha256(payload).hexdigest())
+    def test_optional_runtime_missing_has_clear_error(self):
+        with patch.dict(sys.modules,{'onnxruntime':None,'tokenizers':None}):
+            with self.assertRaisesRegex(RuntimeError,'requirements-contextual'):
+                ContextualReader(Path('no-model-needed'))
     def test_pinned_actual_cpu_inference_and_source_verification(self):
         model_dir=os.environ.get('RAG_QA_MODEL_DIR')
         if not model_dir:self.skipTest('Set RAG_QA_MODEL_DIR to local pinned checkpoint')

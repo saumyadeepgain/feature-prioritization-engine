@@ -11,7 +11,12 @@ MODEL_REV='7c9f69b7e6228375169a4553bcfa6639152e3a69'
 TOKENIZER_SHA='7b62d797c95d1563d3467f48daad0eca3e150f2d587e7e687b557c9ef1b25473'
 MODEL_SHA='4db70e7a019e32bf652fb9d30a5c24d18b6949fae2f1dd00d9fe6d43052b77cd'
 def checksum(path):
-    with path.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+    # hashlib.file_digest was added in 3.11; preserve the same hash on 3.10.
+    digest=hashlib.sha256()
+    with path.open('rb') as f:
+        for chunk in iter(lambda: f.read(1024*1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
 def legal_span(start_logits,end_logits,valid,max_span_tokens=30):
     """Return token indices and logit sum over all legal start/end pairs."""
     valid=np.asarray(valid,dtype=np.int64)
@@ -26,8 +31,15 @@ def legal_span(start_logits,end_logits,valid,max_span_tokens=30):
 
 class ContextualReader:
     def __init__(self, root: Path):
-        import onnxruntime as ort
-        from tokenizers import Tokenizer
+        # The pure span algorithm is available in the core install; optional
+        # inference dependencies are required only when constructing a reader.
+        try:
+            import onnxruntime as ort
+            from tokenizers import Tokenizer
+        except ModuleNotFoundError as exc:
+            if exc.name not in {'onnxruntime', 'tokenizers'}:
+                raise
+            raise RuntimeError('Install studies/models/rag_upgrade/requirements-contextual.txt to use the optional CPU reader.') from exc
         root=Path(root)
         for p,d in [('model_quantized.onnx',MODEL_SHA),('tokenizer.json',TOKENIZER_SHA)]:
             if checksum(root/p)!=d:
