@@ -1,5 +1,7 @@
 # Feature prioritization under a capacity constraint
 
+[New model comparisons](studies/round2/README.md) · [Sitefold drawing exercise](https://saumyadeep-gain.onrender.com/sitefold-review.html)
+
 [Updated evaluation](studies/validation.md) · Explore the neural reader, model comparisons, timing checks and two historical commerce datasets.
 
 [**Explore 23 projects**](https://saumyadeep-gain.onrender.com/work.html) · [Sitefold](https://saumyadeep-gain.onrender.com/sitefold.html) · [Architectural portfolio](https://saumyadeep-gain.onrender.com/architecture/index.html) · [Code, data and evaluation notes](studies/README.md)

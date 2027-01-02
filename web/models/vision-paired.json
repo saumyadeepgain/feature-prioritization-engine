@@ -1,0 +1,92 @@
+{
+  "screenedGroups": 320,
+  "duplicateGroups": 1,
+  "matchedGroups": 256,
+  "uniqueImages": 768,
+  "groups": {
+    "text2img": {
+      "original": {
+        "mixed": {
+          "accuracy": 0.716796875,
+          "auc": 0.783599853515625,
+          "f1": 0.7349177330895795,
+          "falseAlerts": 90,
+          "misses": 55,
+          "total": 512,
+          "higherGeneratedScore": 0.7890625
+        },
+        "residual": {
+          "accuracy": 0.921875,
+          "auc": 0.9775238037109375,
+          "f1": 0.9236641221374046,
+          "falseAlerts": 26,
+          "misses": 14,
+          "total": 512,
+          "higherGeneratedScore": 0.97265625
+        }
+      },
+      "resizedJPEG": {
+        "mixed": {
+          "accuracy": 0.54296875,
+          "auc": 0.6506195068359375,
+          "f1": 0.2251655629139073,
+          "falseAlerts": 12,
+          "misses": 222,
+          "total": 512,
+          "higherGeneratedScore": 0.640625
+        },
+        "residual": {
+          "accuracy": 0.83203125,
+          "auc": 0.9245452880859375,
+          "f1": 0.8313725490196079,
+          "falseAlerts": 42,
+          "misses": 44,
+          "total": 512,
+          "higherGeneratedScore": 0.9296875
+        }
+      }
+    },
+    "inpaint": {
+      "original": {
+        "mixed": {
+          "accuracy": 0.595703125,
+          "auc": 0.6272125244140625,
+          "f1": 0.5731958762886598,
+          "falseAlerts": 90,
+          "misses": 117,
+          "total": 512,
+          "higherGeneratedScore": 0.671875
+        },
+        "residual": {
+          "accuracy": 0.7578125,
+          "auc": 0.8593902587890625,
+          "f1": 0.7181818181818181,
+          "falseAlerts": 26,
+          "misses": 98,
+          "total": 512,
+          "higherGeneratedScore": 0.96484375
+        }
+      },
+      "resizedJPEG": {
+        "mixed": {
+          "accuracy": 0.4921875,
+          "auc": 0.497161865234375,
+          "f1": 0.057971014492753624,
+          "falseAlerts": 12,
+          "misses": 248,
+          "total": 512,
+          "higherGeneratedScore": 0.53515625
+        },
+        "residual": {
+          "accuracy": 0.583984375,
+          "auc": 0.6740570068359375,
+          "f1": 0.44386422976501305,
+          "falseAlerts": 42,
+          "misses": 171,
+          "total": 512,
+          "higherGeneratedScore": 0.77734375
+        }
+      }
+    }
+  }
+}

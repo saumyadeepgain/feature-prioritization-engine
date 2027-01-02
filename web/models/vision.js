@@ -27,3 +27,13 @@ function render(){
 $('cut').oninput=render;
 $('reset').onclick=()=>{$('cut').value=50;render()};
 render();
+
+function transferView(compressed){
+ $('normal').setAttribute('aria-pressed',String(!compressed))
+ $('compressed').setAttribute('aria-pressed',String(compressed))
+ $('cleanResult').hidden=compressed
+ $('jpegResult').hidden=!compressed
+ $('transferSummary').textContent=compressed?'After resizing to 192 pixels, restoring to 256 and saving at JPEG quality 85, inpainting accuracy fell to 59.77%. The detector missed 328 of 512 edits.':'On unseen inpainting, accuracy rose from 61.91% to 75.49%. The detector still missed 202 of 512 edited images.'
+}
+$('normal').onclick=()=>transferView(false)
+$('compressed').onclick=()=>transferView(true)

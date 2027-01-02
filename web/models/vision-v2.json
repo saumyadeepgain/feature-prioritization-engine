@@ -1,0 +1,169 @@
+{
+  "training": 6144,
+  "augmented": 1536,
+  "uniqueTest": 2560,
+  "groups": {
+    "styleGAN": {
+      "original": {
+        "vision-spectrum": {
+          "accuracy": 0.708984375,
+          "auc": 0.7756309509277344,
+          "f1": 0.7061143984220908,
+          "falseAlerts": 144,
+          "misses": 154,
+          "total": 1024
+        },
+        "mixed": {
+          "accuracy": 0.6552734375,
+          "auc": 0.7116165161132812,
+          "f1": 0.645937813440321,
+          "falseAlerts": 163,
+          "misses": 190,
+          "total": 1024
+        },
+        "residual": {
+          "accuracy": 0.7587890625,
+          "auc": 0.8534812927246094,
+          "f1": 0.767200754005655,
+          "falseAlerts": 142,
+          "misses": 105,
+          "total": 1024
+        }
+      },
+      "resizedJPEG": {
+        "vision-spectrum": {
+          "accuracy": 0.6357421875,
+          "auc": 0.6996994018554688,
+          "f1": 0.5804274465691789,
+          "falseAlerts": 119,
+          "misses": 254,
+          "total": 1024
+        },
+        "mixed": {
+          "accuracy": 0.630859375,
+          "auc": 0.6778030395507812,
+          "f1": 0.5837004405286343,
+          "falseAlerts": 131,
+          "misses": 247,
+          "total": 1024
+        },
+        "residual": {
+          "accuracy": 0.646484375,
+          "auc": 0.70562744140625,
+          "f1": 0.6868512110726643,
+          "falseAlerts": 247,
+          "misses": 115,
+          "total": 1024
+        }
+      }
+    },
+    "text2img": {
+      "original": {
+        "vision-spectrum": {
+          "accuracy": 0.4765625,
+          "auc": 0.3298797607421875,
+          "f1": 0.025454545454545455,
+          "falseAlerts": 31,
+          "misses": 505,
+          "total": 1024
+        },
+        "mixed": {
+          "accuracy": 0.716796875,
+          "auc": 0.7881736755371094,
+          "f1": 0.7269303201506592,
+          "falseAlerts": 164,
+          "misses": 126,
+          "total": 1024
+        },
+        "residual": {
+          "accuracy": 0.9189453125,
+          "auc": 0.9801712036132812,
+          "f1": 0.9201154956689124,
+          "falseAlerts": 49,
+          "misses": 34,
+          "total": 1024
+        }
+      },
+      "resizedJPEG": {
+        "vision-spectrum": {
+          "accuracy": 0.509765625,
+          "auc": 0.5213165283203125,
+          "f1": 0.2551928783382789,
+          "falseAlerts": 76,
+          "misses": 426,
+          "total": 1024
+        },
+        "mixed": {
+          "accuracy": 0.517578125,
+          "auc": 0.6368217468261719,
+          "f1": 0.16271186440677965,
+          "falseAlerts": 30,
+          "misses": 464,
+          "total": 1024
+        },
+        "residual": {
+          "accuracy": 0.8408203125,
+          "auc": 0.9209403991699219,
+          "f1": 0.8415937803692906,
+          "falseAlerts": 84,
+          "misses": 79,
+          "total": 1024
+        }
+      }
+    },
+    "inpaint": {
+      "original": {
+        "vision-spectrum": {
+          "accuracy": 0.4892578125,
+          "auc": 0.38256072998046875,
+          "f1": 0.07104795737122557,
+          "falseAlerts": 31,
+          "misses": 492,
+          "total": 1024
+        },
+        "mixed": {
+          "accuracy": 0.619140625,
+          "auc": 0.6745262145996094,
+          "f1": 0.5945945945945946,
+          "falseAlerts": 164,
+          "misses": 226,
+          "total": 1024
+        },
+        "residual": {
+          "accuracy": 0.7548828125,
+          "auc": 0.88043212890625,
+          "f1": 0.711825487944891,
+          "falseAlerts": 49,
+          "misses": 202,
+          "total": 1024
+        }
+      },
+      "resizedJPEG": {
+        "vision-spectrum": {
+          "accuracy": 0.5244140625,
+          "auc": 0.5299148559570312,
+          "f1": 0.2931785195936139,
+          "falseAlerts": 76,
+          "misses": 411,
+          "total": 1024
+        },
+        "mixed": {
+          "accuracy": 0.4990234375,
+          "auc": 0.5498046875,
+          "f1": 0.10157618213660245,
+          "falseAlerts": 30,
+          "misses": 483,
+          "total": 1024
+        },
+        "residual": {
+          "accuracy": 0.59765625,
+          "auc": 0.7023849487304688,
+          "f1": 0.4717948717948718,
+          "falseAlerts": 84,
+          "misses": 328,
+          "total": 1024
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "labels": [
+    "english",
+    "spanish",
+    "arabic",
+    "mandarin",
+    "french",
+    "korean"
+  ],
+  "training": [
+    85,
+    85,
+    82,
+    45,
+    43,
+    32
+  ],
+  "validation": 48,
+  "test": 72,
+  "algorithm": "linear",
+  "features": [
+    "wavAll"
+  ],
+  "validationMacroF1": 0.7950953773322195,
+  "candidates": 30,
+  "correct": 57,
+  "accuracy": 0.7916666666666666,
+  "interval": [
+    0.6843051941004199,
+    0.8694805910095988
+  ],
+  "macroF1": 0.769873826314356,
+  "confusion": [
+    [
+      12,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      11,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      11,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      11,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      6,
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      1,
+      9
+    ]
+  ],
+  "previousCorrect": 20
+}

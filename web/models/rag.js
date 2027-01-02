@@ -1,9 +1,9 @@
 'use strict';
 const notes=[
-  ['Speech · new experiment','speech','Six language groups were tested on 72 recordings with 27.78% accuracy. The acoustic baseline used 192 training recordings.'],
-  ['Faces · transfer','vision','On DeepFakeFace the frequency-based detector reached 48.14% accuracy before mixed training.'],
+  ['Speech · six groups','speech','The three-layer WavLM classifier matched 57 of 72 archive labels. The earlier acoustic baseline matched 20 of 72.'],
+  ['Faces · transfer','vision','The residual detector scored 75.49% on the inpainting test. Resizing and JPEG compression reduced accuracy to 59.77%.'],
   ['Captions · expanded','caption','The updated caption model was trained on 832 images. CIDEr-D improved to 0.332. BLEU-4 improved to 0.113.'],
-  ['Speech · split','speech','Eight speakers were tested in the accent study. Training used 21 other speakers and validation used six. Each recording contributed three windows.'],
+  ['Speech · two-group pilot','speech','Eight speakers were tested in the accent study. Training used 21 other speakers and validation used six. Each recording contributed three windows.'],
   ['Speech · labels','speech','Hindi and Bengali are the two archive labels. WavLM combined its sixth and ninth layers for the speech classifier.'],
   ['Speech · performance','speech','The original accent classifier matched the label on two of eight recordings. Its 25% accuracy is below the constant baseline of 50%.'],
   ['Faces · threshold','vision','The face model flags scores at or above a threshold of 0.50 by default. Increasing this threshold reduces the number of flagged images.'],
@@ -25,10 +25,13 @@ function ask(){
  }
  const docs=custom?custom.split(/\n\s*\n+/).map((t,i)=>['Source '+(i+1),null,t]):notes
  $('nDocs').textContent=docs.length+' sources'
- const corpus=EvidenceReader.prepare(docs.map(n=>n[2])), gated=['balanced','v2strict','recall'].includes(method),neural=method!=='lex'
- const policy=method==='v2strict'?'strict':method
+ const corpus=EvidenceReader.prepare(docs.map(n=>n[2])), gated=['tree','v2strict','recall'].includes(method),learned=['balanced','coverage','precise','broad','lookup'].includes(method),neural=method!=='lex'
+ const policy=({tree:'balanced',v2strict:'strict',precise:'strict',broad:'recall',lookup:'balanced'})[method]||method
  let results,top
- if(gated){
+ if(learned){
+  results=EvidenceV2.search(corpus,text,evidenceNet,policy)
+  top=method==='lookup'?results.rows[0]:results.answer
+ }else if(gated){
   results=SelectiveReader.search(corpus,text,ragWeights,selectiveWeights,policy)
   top=results.answer
  }else{
@@ -51,9 +54,9 @@ function ask(){
    block.append(a,p);citations.append(block)
  })
  if(!results.rows.length)citations.textContent='No note matched this question.'
- $('outcome').textContent=top?(gated?'Confidence-gated':neural?'Prior neural':'Lexical')+' · Selected source excerpt · [1]':'Abstained · No selected citation'
+ $('outcome').textContent=top?(method==='lookup'?'Ungated source lookup':learned?'Neural reader':gated?'Confidence-gated':neural?'Prior neural':'Lexical')+' · Selected source excerpt · [1]':'Abstained · No supporting citation'
  $('answer').textContent=top?top.text:'No candidate met the evidence rule. Add more context or try a more specific question.'
- $('decisionDetail').textContent=gated?(results.rows.length?'Gate score '+results.confidence.toFixed(3)+' · required '+selectiveWeights.thresholds[policy].toFixed(3)+'. This is a ranking signal, not a guarantee.':'No lexical candidate. No model-based claim was made.'):(neural?'Previous neural comparator. Its confidence is a rank score.':'Ungated lexical comparator; it can accept unrelated excerpts.')
+ $('decisionDetail').textContent=learned?(method==='lookup'?'Shows the closest matching sentence even if it does not answer the question.':results.rows.length?'Gate score '+results.confidence.toFixed(3)+' · required '+evidenceNet.thresholds[policy].toFixed(3)+'. The score compares the first sentence with its alternatives and abstention.':'No matching evidence.') : gated?(results.rows.length?'Gate score '+results.confidence.toFixed(3)+' · required '+selectiveWeights.thresholds[policy].toFixed(3)+'. This is a ranking signal, not a guarantee.':'No lexical candidate. No model-based claim was made.'):(neural?'Previous neural comparator. Its confidence is a rank score.':'Ungated lexical comparator; it can accept unrelated excerpts.')
 }
 $('method').onchange=ask
 $('query').onsubmit=e=>{e.preventDefault();ask()};

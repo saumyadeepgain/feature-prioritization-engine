@@ -120,3 +120,19 @@ form input{flex:1;min-width:0;width:100%}
 .rag .plot #method{background:#fff;color:#162c48}
 .rag .plot details>summary{color:var(--light)}
 .rag .plot #decisionDetail{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin-top:10px;color:#dce7f5}
+
+.round .measure{overflow-x:auto;max-width:100%;margin:18px 0 20px;overscroll-behavior-inline:contain}
+.round .measure table{min-width:640px;width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.round .measure th,.round .measure td{padding:12px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.round .measure td:first-child,.round .measure th:first-child{text-align:left}
+.round .measure tbody tr:first-child,.round .hit{background:var(--b);color:var(--a);font-weight:650}
+.round .measure:focus-visible{outline:2px solid var(--a)}
+.round details p,.round p+p{margin-top:12px}
+.round .modes{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 4px}
+.round .modes button{border:1px solid var(--a);padding:8px 12px;color:var(--a);background:var(--card);border-radius:6px;font-size:14px}
+.round .modes button[aria-pressed=true]{background:var(--a);color:#fff}
+.round .matrix6 tbody tr:first-child{background:inherit;color:inherit;font-weight:400}
+.round .matrix6 td.hit{background:var(--b);color:var(--a);font-weight:750}
+.round .report-links{display:flex;flex-wrap:wrap;gap:18px}
+.rag .chips button{text-align:left;white-space:normal}
+@media(max-width:600px){.round .measure td,.round .measure th{font-size:12px;padding:10px 8px}.round .measure table{min-width:540px}.rag .plot #method{max-width:100%}}

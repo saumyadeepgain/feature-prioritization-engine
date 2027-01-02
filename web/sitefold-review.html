@@ -1,0 +1,338 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; form-action 'none'; base-uri 'none'"><title>Sitefold · Courtyard House</title><style>
+:root{--ink:#172e2d;--mut:#596d70;--paper:#f4f6f3;--brand:#086958;--wash:#e5f3ed;--accent:#da6638;--stroke:#dce4df;--dark:#103e39;--blue:#4174a0}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit;color:inherit}button,a,select,summary{cursor:pointer}a{color:var(--brand)}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:8px;border:1px solid #cbd9d2;font-weight:600;font-size:13px;background:white;text-decoration:none;text-align:center}button:hover,.btn:hover{border-color:var(--brand);color:var(--brand);background:#f1f9f5}.primary{background:var(--brand);border-color:var(--brand);color:white}.primary:hover{background:#075143;color:white}.plain{background:none;border:none;padding:4px 0;color:var(--brand)}.danger{color:#ad4022}button:disabled{opacity:.45;cursor:default}
+svg{display:block;max-width:100%;flex-shrink:0}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.3vw,43px);letter-spacing:-.045em;line-height:1.12}h2{font-size:19px;letter-spacing:-.4px;line-height:1.3}h3{font-size:15px}small,.sub{color:var(--mut);font-size:12px}.lead{color:var(--mut);max-width:790px;margin:7px 0 0;font-size:15px}.label{font-size:10.5px;font-weight:700;letter-spacing:1.55px;text-transform:uppercase;color:var(--mut)}.side{position:fixed;inset:0 auto 0 0;background:#112f2c;color:white;width:226px;display:flex;flex-direction:column;padding:26px 15px 16px;gap:22px;overflow:auto;z-index:9}.brand{display:flex;gap:12px;align-items:center;padding:0 8px;font-size:15px;font-weight:650;line-height:1.35;letter-spacing:-.2px}.brand small{display:block;color:#b2cbc4;font-size:11.5px;font-weight:400}.mono{height:38px;width:38px;background:#c3edb8;display:grid;place-items:center;color:#11392d;border-radius:11px;font-weight:800;letter-spacing:-1px;font-size:17px}.side .label{color:#98b7ac;padding:0 12px;margin:18px 0 10px}.side a{display:flex;align-items:center;gap:13px;padding:13px 12px;color:#d3e2dc;font-weight:500;text-decoration:none;border-radius:8px;margin-bottom:3px}.side a.active{color:white;background:#26534c;font-weight:650}.side a:hover{background:#204842}.side a.active svg{stroke:#c3edb8}.foot{margin-top:auto;font-size:12px;color:#b5cac5;padding:16px 10px 5px;border-top:1px solid #35514d}.foot b{color:white;display:block;font-size:13px;margin:5px 0}.dot{display:inline-block;background:#70ce9f;border-radius:50%;width:7px;height:7px;margin-right:5px}
+main{margin-left:226px}#root{max-width:1540px;margin:auto;padding:0 clamp(18px,3.3vw,58px) 48px}header,.row,.tools,.headline{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{color:var(--mut);font-size:12.5px;height:62px;border-bottom:1px solid var(--stroke);margin-bottom:27px}header b{color:var(--ink)}.headline{align-items:flex-end;margin:0 0 23px}.tools{justify-content:flex-start;gap:8px}.tabs{display:flex;gap:21px;border-bottom:1px solid #ccd7d0;margin:0 0 20px;overflow-x:auto}.tabs button{color:var(--mut);white-space:nowrap;border-radius:0;background:transparent;border:0;padding:11px 2px;border-bottom:3px solid transparent}.tabs button.active{border-color:var(--brand);color:var(--brand)}
+.grid,.stats,.cols,.fields{display:grid;gap:16px;align-items:start}.grid{grid-template-columns:minmax(0,1.68fr) minmax(265px,1fr);margin-top:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0;align-items:stretch}.cols,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{gap:13px}.panel,.stat{background:#fff;border:1px solid var(--stroke);border-radius:14px;padding:21px;min-width:0;box-shadow:0 2px 3px #15332103}.panel+.panel{margin-top:16px}.grid>.panel,.cols>.panel{margin-top:0}.panel>.row:first-child{margin-bottom:14px}.stat{padding:16px 18px}.stat strong{display:block;font-size:clamp(23px,2.1vw,33px);letter-spacing:-.045em;line-height:1.3;margin:6px 0;font-weight:650}.stat strong.good,.good{color:#087555}.warn{color:#ab4c20}.stat>span{font-size:12px;font-weight:600;color:#405755}.pill{white-space:nowrap;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;padding:4px 9px;border-radius:18px;background:#edf1f4;color:#455665}.pill.ok,.note{background:var(--wash);color:#175344}.pill.hot{background:#fceadd;color:#99401e}.note{padding:14px 16px;font-size:13px;border-radius:10px;margin-top:14px;line-height:1.55}.note.caution{background:#fff2e3;color:#85451e}.note b{display:block;margin-bottom:3px}.gap{margin:16px 0}.edge{margin-top:16px}.item{padding:13px 0;border-bottom:1px solid #e6ece8}.item:last-child{border:0;padding-bottom:1px}.item small,td small{display:block;margin-top:2px}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th{font-size:11px;letter-spacing:.35px;color:var(--mut);font-weight:600;text-align:left;background:#f5f7f5;padding:11px 10px}td{padding:13px 10px;border-bottom:1px solid #e7ece9}tr:last-child td{border:0}td:first-child{font-weight:600}tbody tr:hover{background:#f9fbfa}td button{padding:5px 9px;font-size:12px}
+label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#36514a;font-weight:600}input,select,textarea{padding:9px 10px;font-size:13px;font-weight:400;border:1px solid #c7d5ce;border-radius:7px;background:white;min-width:0;max-width:100%}textarea{width:100%;line-height:1.5;resize:vertical}input[type=checkbox]{accent-color:var(--brand)}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #4ca681;outline-offset:2px}form>.tools{margin-top:16px}dialog{max-width:min(510px,95vw);width:510px;padding:24px;border:0;border-radius:16px;color:var(--ink)}dialog::backdrop{background:#062f2c77}dialog>.row:first-child{margin-bottom:18px}.wide{grid-column:1/-1}.hero{position:relative;isolation:isolate;background:#134841;border-radius:15px;overflow:hidden;padding:25px 26px;color:white;min-height:170px}.hero .label,.hero p{color:#c2ddd5}.hero h2{font-size:26px;letter-spacing:-.7px;margin:8px 0}.hero p{max-width:59%;font-size:13px}.hero>svg{height:100%;position:absolute;z-index:-1;top:0;right:0;width:43%}.hero .tools{margin-top:16px}.hero button{color:#133a31;background:#c3edb8;border-color:#c3edb8}.bar{height:8px;background:#e9efec;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:#178474;border-radius:5px}.meterbar{display:grid;grid-template-columns:120px 1fr 72px;align-items:center;gap:10px;font-size:13px;margin:12px 0}.meterbar b{text-align:right}.chart{width:100%;margin:8px 0}.legend{color:var(--mut);font-size:12px;display:flex;gap:17px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.stack{display:flex;flex-direction:column;gap:11px}.stack>.panel{margin:0}#msg{position:fixed;bottom:24px;right:22px;max-width:88vw;border-radius:10px;background:#143f38;color:white;padding:13px 18px;z-index:100}.error{color:#9d321b;font-size:13px;margin-top:10px}.hidden{display:none!important}.sm{font-size:12px}.grow{flex:1}.right{text-align:right}.info{padding:15px;background:#f4f8f5;border-radius:10px;line-height:1.6}.help{font-size:13px;color:var(--mut);line-height:1.65}.help h3{color:var(--ink);margin-top:14px}.help p{margin-bottom:10px}summary{font-weight:600}details{margin:12px 0}.wrap{overflow-wrap:anywhere}b,strong,h1,h2,h3,p{overflow-wrap:anywhere}
+@media(max-width:1150px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr)}.stats{gap:10px}.stat{padding:13px}.side{width:190px;padding:20px 8px}.brand{gap:7px;font-size:13px}main{margin-left:190px}.panel{padding:17px}}
+@media(max-width:960px){.side{position:static;width:auto;padding:12px 14px;gap:8px;overflow:hidden}.side nav{display:flex;overflow:auto;gap:6px}.side .label,.foot{display:none}.side a{white-space:nowrap;padding:8px 12px;margin:0;gap:6px;font-size:13px}main{margin:0}.grid{grid-template-columns:1fr}.brand small{display:inline;margin-left:10px}.mono{width:30px;height:30px;font-size:14px}header{height:46px;margin-bottom:20px}}
+@media(max-width:660px){.stats,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.stats small{font-size:11px}.hero{padding:18px}.hero p{max-width:95%}.hero>svg{opacity:.26;width:70%}.hero h2{font-size:22px}.panel{padding:15px}.tabs{gap:14px}.meterbar{grid-template-columns:96px 1fr 60px}.lead{font-size:14px}.headline{margin-bottom:12px}.tools button{font-size:12px}.side a svg{display:none}#root{padding:0 14px 32px}header{font-size:11.5px}dialog{padding:16px}}
+@media print{.side,header,button,.tabs,.tools{display:none!important}main{margin:0}.panel,.stat{break-inside:avoid}.table{overflow:visible}body{font-size:11px}.grid{display:block}.hero{background:white;color:black}.hero p,.hero .label{color:#333}}
+
+/* Shared landing page and narrow-screen affordances */
+.side .brand{display:flex;color:#fff;text-decoration:none}
+.side .brand:focus-visible,.side a:focus-visible{outline:2px solid #c3edb8;outline-offset:-2px}
+.crumb{text-decoration:none;font-weight:600}.crumb:hover{text-decoration:underline}
+.studio-intro{margin:34px 0 28px}.studio-intro h1{margin-top:12px;font-size:clamp(35px,4.3vw,56px)}
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(286px,100%),1fr));gap:16px}
+.case{position:relative;display:flex;flex-direction:column;padding:22px;min-height:232px;color:var(--ink);background:white;text-decoration:none;border:1px solid #d3ded7;border-radius:14px;transition:border-color .2s,box-shadow .2s}
+.case b{display:flex;gap:10px;align-items:center;color:#086958}.case h2{font-size:21px;margin:23px 0 9px;line-height:1.2;letter-spacing:-.55px}.case p{color:#536963;font-size:14px;margin-bottom:25px}
+.case .evidence{margin-top:auto;font-size:12px;padding-top:12px;border-top:1px solid #e0e8e1}
+.case:first-child{background:#123f39;border-color:#123f39;color:white}.case:first-child b,.case:first-child small{color:#cbf5bc}.case:first-child p{color:#d2e6df}.case:first-child .evidence{border-color:#39665f}
+.case:hover,.case:focus-visible{border-color:#118471;box-shadow:0 5px 14px #0b514115}
+.grid>div,.grid>*{min-width:0}.stat strong,.item,.wrap,.row span,.row b{overflow-wrap:anywhere}.stat span,.stat small{display:block}.panel>.row select{max-width:100%}
+@media(max-width:700px){.overview header{height:auto;min-height:45px;padding:10px 0;gap:6px}.casegrid{gap:12px}.case{padding:18px;min-height:auto}.case h2{margin-top:16px}.studio-intro{margin:20px 0}.table{max-width:100%;overflow-x:auto}.meterbar{grid-template-columns:minmax(68px,1fr) minmax(28px,1fr) auto;gap:6px}.tools>*{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.case{transition:none}}
+
+:root{--brand:#204fc7;--ink:#122339;--mut:#52637b;--dark:#132945;--paper:#f1f4f8;--wash:#e3edff;--stroke:#dce3eb}
+body.cash{--brand:#5e4296;--paper:#f7f5f0;--ink:#32234b;--wash:#eee9fa;--dark:#291c40;--mut:#665c75}
+main{margin:0}header{margin:0 auto 25px;height:auto;padding:14px 3.3vw;background:white}#root{max-width:1380px}.hero{background:linear-gradient(120deg,#0b223e,#1c4573)}.hero svg{filter:hue-rotate(52deg) saturate(1.6)}.hero .label,.hero p{color:#e0ebfa}.cash .stat:first-child{background:#37265a;color:white}.cash .stat:first-child *{color:white}.cash h1{font-family:Georgia,serif;font-size:46px}.cash .bar i{background:var(--brand)}header strong{font-size:19px}header a{text-decoration:none;font-weight:bold}#state{font-weight:600}#recover{background:#fff0e2;padding:12px;text-align:center}.timeline{display:grid;gap:9px;grid-template-columns:minmax(120px,30%) auto;align-items:center;margin:14px 0}.timeline span{overflow-wrap:anywhere}.timeline i{position:relative;height:12px;background:repeating-linear-gradient(90deg,#edf1f8 0 9.7%,transparent 9.7% 10%)}.timeline b{position:absolute;background:#3764c9;height:100%;border-radius:2px}.timeline em{display:block;color:#43566a;font-style:normal;font-size:12px}.scenario{padding:17px;background:#eef3ff;border-radius:12px;margin-top:14px;overflow-wrap:anywhere}#root .tools{flex-wrap:wrap}.cash .hero{background:#352354}.hero h2,.hero p{overflow-wrap:anywhere}
+@media(max-width:680px){header{gap:4px;align-items:center;margin:0 0 12px;padding:10px 14px}header button{font-size:12px;padding:7px 9px}header .tools{gap:9px}.timeline{font-size:12px}.tabs{overflow:auto}.tabs button{white-space:nowrap}header .row{gap:9px}.stat strong{overflow-wrap:anywhere}.hero svg{pointer-events:none}}
+@media(max-width:700px){
+.tabs{flex-wrap:wrap;gap:8px 14px;padding:6px 0 12px}.tabs button{padding:5px 0}
+.page-site .panel .table:before,.page-split .panel .table:before{content:'Scroll for more columns →';display:block;color:var(--mut);font-size:12px;margin-bottom:8px}
+}
+[hidden]{display:none!important}body.site main,body.split main{margin-left:0}header{gap:12px;flex-wrap:wrap}
+.intro{margin:28px 0;padding:clamp(22px,5vw,58px);background:linear-gradient(121deg,#103f37,#0b6553);color:white;border-radius:20px}
+.intro small{letter-spacing:2px;color:#abdfc8}.intro h1{margin:26px 0 8px}.intro p{font-size:16px;color:#def4ee}
+#spaces .panel{border-left:4px solid #087562;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#spaces a{font-size:19px;font-weight:700;overflow-wrap:anywhere}#spaces{margin-bottom:24px}
+#join,#create{display:grid;gap:18px;margin:20px 0}#join label,#create label{min-width:0}#error,#recover{color:#85300b;padding:12px}dialog pre{white-space:pre-wrap;word-wrap:break-word}#teamTitle{overflow-wrap:anywhere;max-width:280px}
+</style><style>.sf{font-size:19px;letter-spacing:-.7px;color:var(--ink)}.sf span{font-size:13px;font-weight:500;letter-spacing:0;color:var(--mut);margin-left:7px}
+#root.lobby,.wraptrial{max-width:1040px;margin:auto}.wraptrial{padding:0 22px 30px}.cover{overflow:hidden;position:relative;isolation:isolate;padding:clamp(24px,4vw,54px);background:#123e39;color:#fff;border-radius:16px;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:25px}.cover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#123e39 0%,transparent 96%),repeating-linear-gradient(90deg,#75d8b02b 0 1px,transparent 1px 23px),repeating-linear-gradient(0deg,#75d8b02b 0 1px,transparent 1px 23px)}
+.cover h1{font-size:clamp(34px,4vw,56px);letter-spacing:-.05em;line-height:1.04;margin:15px 0;color:#fff}.cover p{color:#dbeae3;line-height:1.6;font-size:16px;margin:14px 0 24px}.cover .btn{background:#c7edaf;border-color:#c7edaf;color:#123e39}.tag{color:#b2eac9;letter-spacing:1.8px;font-size:11px;font-weight:650}.grid{grid-template-columns:1fr 1fr}.cover figure{padding:0;margin:0}.cover svg{width:100%}.cover figcaption{text-align:center;font-size:11px;color:#cde4db;letter-spacing:1px}
+#spaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:25px}#spaces section{margin:0;overflow-wrap:anywhere}#spaces a{font-size:18px;font-weight:600}.wraptrial .panel{padding:24px}.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;padding:0;counter-reset:step;margin:21px 0 0}.plan li:before{counter-increment:step;content:"0" counter(step);color:#0c7360;display:block;font-weight:bold;margin-bottom:10px;border-top:2px solid #93c7b4;padding-top:10px}
+#cue{max-width:1420px;margin:0 auto 20px;border-left:4px solid #237665;background:#e3f1e9;padding:14px 20px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#cue[hidden],[hidden]{display:none!important}
+#reviewSummary{max-width:680px;margin:0 auto}#reviewSummary .check{display:flex;flex-direction:row;align-items:start;gap:10px;line-height:1.55}#reviewSummary input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:var(--brand)}.pilotnote{color:#475e56;font-size:14px;margin-top:14px;line-height:1.65}
+#withdraw{margin-top:18px}#notice{font-weight:600;color:#065447}.plan li{overflow-wrap:anywhere}
+@media(max-width:750px){.grid,.cover{grid-template-columns:1fr}.cover figure{max-width:265px;margin:0 auto}.plan{grid-template-columns:1fr 1fr}.wraptrial{padding:0 14px 25px}.wraptrial .panel{padding:16px}.sf span{display:none}.cover{gap:12px}.cover p{margin-bottom:14px}.site header{height:auto;padding-block:12px}.site header a{font-size:13px}}
+</style></head>
+<body class="site"><header><b class="sf">Sitefold <span>/ Drawing review</span></b><div class="tools"><button id="guide" hidden onclick="info()">Guide</button><a href="sitefold.html">Open shared demo →</a></div></header>
+<main>
+<section id="brief" class="wraptrial">
+<div class="cover"><div><span class="tag">COURTYARD HOUSE &nbsp; / &nbsp; SAMPLE PROJECT</span>
+<h1>Review a window schedule</h1><p>The architect has flagged a mismatch on sheet W-03. Resolve it before the glazing team places its order.</p>
+<button id="begin" class="btn">Start review &nbsp; →</button></div>
+<figure><svg viewBox="0 0 310 222" fill="none" stroke="#c7ead7" aria-label="Illustrative drawing of a three-panel window with a mismatch on the right" role="img">
+<path d="M25 37H285V190H25ZM29 41H281V186H29ZM112 41V186M116 41V186M195 41V186M199 41V186M15 190h280M25 32V12M285 32V12M25 21H285M20 26l10-10M280 26l10-10M44 170l48-48m-35 50 35-35m41 33 33-33m-19 34 21-21M207 45l69 67-69 68" stroke-width="1.4"/><path d="M210 148l21-21m-18 32 21-21"/><path fill="#123e39" stroke="none" d="M131 9h49v23h-49z"/><text x="155" y="25" stroke="none" fill="#d5f7e5" text-anchor="middle" font-size="12">2400</text>
+<circle cx="249" cy="91" r="36" stroke="#ffad72" stroke-width="2" stroke-dasharray="5 4"/><path d="M274 68l21-26" stroke="#ffad72"/><circle cx="295" cy="42" r="4" fill="#ffad72" stroke="none"/></svg><figcaption>W-03 &nbsp; · &nbsp; WEST ELEVATION &nbsp; · &nbsp; R3</figcaption></figure></div>
+<section class="panel"><h2>What to do</h2><ol class="plan"><li>Request changes on the <b>Window schedule</b>.</li><li>Assume the correction arrived. Issue <b>R4</b>.</li><li>Approve the revised schedule.</li><li>Open <b>Glazing delivery</b> and check its prerequisite.</li></ol></section>
+<p class="pilotnote" id="privacy">This fictional board resets on reload. Steps, clicks and time are measured inside this tab. You can download your result or discard it. Nothing is sent to the project owner.</p>
+<p id="notice" role="status"></p></section>
+<div id="cue" hidden><span id="task" aria-live="polite"></span><div class="tools"><button id="restart">Restart</button><button class="primary" id="finish">Finish early</button></div></div>
+<div id="root" class="page-site" hidden></div>
+<section id="reviewSummary" class="wraptrial" hidden><div class="panel"><span class="label">YOUR REVIEW</span><h1 id="total"></h1><p id="time"></p>
+<form id="rating"><div class="fields">
+<label>Role<select name="role" required><option value="">Choose role</option><option>Architect</option><option>Site engineer</option><option>Contractor</option><option>Project manager</option><option>Other</option></select></label>
+<label>Ease of the task<select name="ease" required><option value="">Rate ease</option><option value="1">1 · Very difficult</option><option>2</option><option>3</option><option value="4">4 · Neutral</option><option>5</option><option>6</option><option value="7">7 · Very easy</option></select></label>
+<label>Biggest obstacle<select name="issue"><option>None</option><option>Finding the drawing</option><option>Revision controls</option><option>Schedule</option><option>Other</option></select></label></div>
+
+<div class="tools edge"><button type="submit" value="local">Download result ↓</button><button type="button" onclick="location.reload()">Back to start</button></div></form>
+<p role="status" id="response"></p></div></section>
+</main><dialog id="dialog" aria-labelledby="dialog-title"></dialog><div role="status" hidden id="msg"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+n=x=>Number(x).toLocaleString('en-US',{maximumFractionDigits:2}),pct=(x,d=1)=>x==null?'—':(100*x).toFixed(d)+'%',sum=a=>a.reduce((t,v)=>t+v,0),day=86400000,iso=t=>new Date(t).toISOString().slice(0,10),today=iso(Date.now()-new Date().getTimezoneOffset()*60000),shift=(d,t)=>iso(Date.parse(d)+t*day),fmt=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const icons=['M3 20V6l9-3 9 3v14M8 20V9h8v11M2 20h20M8 13h8','M2 6h12v12H2z M14 10h5l3 4v4h-8 M6 18a2 2 0 1 0 .1 0 M18 18a2 2 0 1 0 .1 0','M2 12h5l3-9 4 18 3-9h5','M3 4h18v4l-7 7v5l-4 1v-6L3 8z','M3 6h16v14H3z M4 6V4l12-2v4 M21 11h-7v4h7z','M6 4h12v5l-4 4v6h4 M10 13v6H5 M2 21h20'];
+const projects=[
+ ['site','Sitefold','Drawing review and construction scheduling','Product design'],
+ ['delivery','DeliveryIQ','Order risk and review capacity','Data science'],
+ ['meter','Meterdesk','Electricity demand forecasting','Building analytics'],
+ ['cart','Cartscope','Checkout, experiments and customer retention','Product analytics'],
+ ['split','Hisaab','Shared expenses and monthly budgets','Product design'],
+ ['rag','Retrieval Lab','Search quality across three domains','Applied AI']];
+const icon=i=>`<svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="${icons[i]}"/></svg>`;
+const btn=(t,f,cls='')=>`<button type="button" class="${cls}" onclick="${e(f)}">${e(t)}</button>`,
+panel=(title,html,right='')=>`<section class="panel">${title?`<div class="row"><h2>${e(title)}</h2>${right}</div>`:''}${html}</section>`,
+stats=rows=>`<div class="stats">${rows.map(([k,v,s,c=''])=>`<div class="stat"><span>${e(k)}</span><strong class="${c}">${e(v)}</strong><small>${e(s)}</small></div>`).join('')}</div>`,
+table=(hdr,rows)=>`<div class="table"><table><thead><tr>${hdr.map(t=>'<th>'+e(t)+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')}</tbody></table>${rows.length?'':'<p class="gap sub">No matches in this view.</p>'}</div>`,
+pill=(s,c='')=>`<span class="pill ${c}">${e(s)}</span>`,
+note=(s,body,c='')=>`<div class="note ${c}"><b>${e(s)}</b>${e(body)}</div>`,
+bar=(x,c)=>`<div class="bar"><i style="width:${Math.min(100,Math.max(0,x*100))}%;${c?'background:'+c:''}"></i></div>`,
+bars=rows=>rows.map(([t,x,a,c])=>`<div class="meterbar"><span>${e(t)}</span>${bar(x,c)}<b>${e(a)}</b></div>`).join(''),
+input=(t,k,v='',type='text',opts='')=>`<label>${e(t)}<input name="${k}" type="${type}" value="${e(v)}" required ${opts}></label>`,
+num=(t,k,v,min=0,max=1e7,step=1)=>input(t,k,v,'number',`min="${min}" max="${max}" step="${step}"`),
+sel=(k,list,v,fn='')=>`<select aria-label="${e(k)}" name="${k}" onchange="${e(fn)}">${list.map(z=>{let [key,name]=Array.isArray(z)?z:[z,z];return `<option value="${e(key)}" ${String(key)==String(v)?'selected':''}>${e(name)}</option>`}).join('')}</select>`,
+field=(t,s)=>`<label>${e(t)}${s}</label>`,
+form=(fields,fn,title='Save')=>`<form onsubmit="submitForm(event,${e(fn)})"><div class="fields">${fields}</div><div class="error" role="alert"></div><div class="tools"><button class="primary">${e(title)}</button></div></form>`,
+grid=(x,y)=>`<div class="grid"><div>${x}</div><div>${y}</div></div>`,
+tools=(...v)=>`<div class="tools">${v.join('')}</div>`;
+function submitForm(ev,fn){ev.preventDefault();let f=ev.target;try{let d=Object.fromEntries(new FormData(f));Object.keys(d).forEach(k=>d[k]=d[k].trim());fn(d,f)}catch(err){f.querySelector('.error').textContent=err.message}}
+function modal(t,s){$('dialog').innerHTML=`<div class="row"><h2 id="dialog-title">${e(t)}</h2>${btn('Close',"$('dialog').close()")}</div>`+s;$('dialog').showModal()}
+let timer;function toast(s){$('msg').textContent=s;$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,4000)}
+function loadState(key,seed){return seed()}
+function save(key,val){sync(val)}
+function csv(name,rows){let s=rows.map(r=>r.map(v=>'"'+(typeof v=='string'&&/^\s*[=@+\-]/.test(v)?"'":'')+String(v).replaceAll('"','""')+'"').join(',')).join('\n');download(name,s)}
+function download(name,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:name.endsWith('.csv')?'text/csv':'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function pick(fn){let a=document.createElement('input');a.type='file';a.accept='.csv';a.onchange=async()=>{try{let f=a.files[0];if(!f)return;if(f.size>3000000)throw Error('Choose a CSV below 3 MB.');fn(await f.text());draw()}catch(err){toast(err.message)}};a.click()}
+let tab=0,docInfo;function tabs(...items){if(tab>=items.length)tab=0;return '<div class="tabs">'+items.map((v,i)=>btn(v,`go(${i})`,i==tab?'active':'').replace('<button ', '<button aria-pressed="'+(i===tab)+'" ')).join('')+'</div>'}
+function go(t){tab=t;draw();$('root').querySelector?.('.tabs button.active')?.focus?.({preventScroll:true})}
+function info(){modal(docInfo[1]+' · method','<div class="help">'+HELP[docInfo[0]]+'</div>')}
+function chart(rows,labels,colours=['#087562','#e38753']){
+ let W=660,H=212,left=53,hi=Math.max(.001,...rows.flatMap(x=>x.slice(1)))*1.08,X=i=>left+589*i/Math.max(1,rows.length-1),Y=v=>180-160*v/hi;
+ let s=`<svg class="chart" role="img" aria-label="${e(labels.join(' versus '))}" viewBox="0 0 ${W} ${H}">`;
+ for(let i=0;i<5;i++){let v=i*hi/4;s+=`<path d="M53 ${Y(v)}H642" stroke="#dfe9e1" stroke-dasharray="3 3"/><text x="43" text-anchor="end" y="${Y(v)+4}" fill="#586f66" font-size="12">${n(v)}</text>`}
+ labels.forEach((k,j)=>{s+=`<polyline stroke-width="2.6" stroke="${colours[j]}" fill="none" points="${rows.map((a,i)=>X(i)+','+Y(a[j+1])).join(' ')}"/>`});
+ rows.forEach((r,i)=>{s+=`<rect x="${X(i)-4}" y="12" width="9" height="170" fill="transparent"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; form-action 'none'; base-uri 'none'"><title>${e(r.join(' · '))}</title></rect>`;if(i%Math.ceil(rows.length/4)==0)s+=`<text x="${X(i)}" y="204" text-anchor="middle" fill="#536c62" font-size="12">${e(r[0])}</text>`});
+ return s+'</svg><div class="legend">'+labels.map((l,j)=>`<span><i style="background:${colours[j]}"></i>${e(l)}</span>`).join('')+'</div>'
+}
+
+function draw(){
+ let focus=document.activeElement;
+ $('dialog').close();
+ const [nav,actions,screen]=kind==='site'?sitePage():splitPage();
+ $('root').innerHTML='<div class="headline"><div><h1>'+docInfo[1]+'</h1><p class="lead">'+docInfo[2]+'</p></div>'+actions+'</div>'+nav+screen;
+ if(focus?.tagName==='SELECT')Array.from($('root').querySelectorAll('select')).find(el=>el.name===focus.name)?.focus({preventScroll:true})
+}</script><script>const kind='site';docInfo=projects[0];const HELP={site:'<h3>Construction review prototype</h3><p>Open Review on a drawing. Request changes, issue a revision and approve it to release the next package. The schedule recalculates once a date or dependency changes.</p><p>Ask one of five questions about the board. A small Naive Bayes classifier matches an intent using 25 hand-written examples. The meeting tool follows the displayed sentence pattern. Review every proposed action.</p><p>This fictional exercise has no shared project or file upload. Use the feedback form to download your own result.</p>'};
+
+const types=['Drawing','Procurement','Site work'],states=['In review','Changes requested','Approved'];
+const seedSite=()=>({name:'Courtyard House',items:[
+['Ground floor setting out','Aarav',-8,0,2,2,0],['Window schedule','Ira',-2,0,0,3,1],['Glazing delivery','Nikhil',3,1,0,1,2],
+['Lobby ceiling layout','Riya',-1,0,1,2,1],['Lighting fixtures','Dev',5,1,0,1,4],['Ceiling installation','Ira',8,2,0,1,5],
+['Stone finish approval','Leela',2,0,0,1,1],['Stone delivery','Karan',6,1,0,1,7],['Entrance flooring','Riya',10,2,0,1,8],['Window installation','Dev',7,2,0,1,3]
+].map(([title,owner,d,type,state,rev,dep],i)=>({id:i+1,title,owner,due:shift(today,d),type,state,rev,dep})),log:[],sample:true})
+const sampleNotes='Ira to revise the west window schedule by '+shift(today,3)+'\nKaran to confirm the stone delivery by '+shift(today,2);
+let site=loadState('site',seedSite),filter='All',q='',answer='',notes=site.sample?sampleNotes:'';
+function validSiteDate(value){
+ return /^\d{4}-\d{2}-\d{2}$/.test(value)&&value>='2000-01-01'&&value<='2099-12-31'&&Number.isFinite(Date.parse(value))&&iso(value)===value
+}
+function forecast(items,now=today){
+ const byId=new Map(items.map(t=>[t.id,t])),seen=new Set(),cache=new Map();
+ function visit(t){
+  if(seen.has(t.id))throw Error('This dependency creates a loop.');
+  if(cache.has(t.id))return cache.get(t.id);
+  seen.add(t.id);
+  const prev=byId.get(t.dep);if(t.dep&&!prev)throw Error('Missing predecessor.');
+  const p=prev&&visit(prev),blocked=!!prev&&prev.state!==2,late=t.state!==2&&t.due<now;
+  const soon=blocked?shift(p.end,1):now;
+  const end=t.state===2?t.due:[t.due,now,soon].sort().pop();
+  let result={...t,end,blocked,late,slip:(Date.parse(end)-Date.parse(t.due))/day};
+  cache.set(t.id,result);seen.delete(t.id);return result
+ }
+ return items.map(visit)
+}
+function logSite(msg){site.log.unshift({at:new Date().toISOString(),msg});save('site',site);draw()}
+function editSite(id=0,draft){
+ let t=site.items.find(x=>x.id===id)||draft||{title:'',owner:'',due:shift(today,3),type:0,dep:0};
+ if(t.state===2)return review(id);
+ modal(id?'Edit package':'New package',form(input('Work package','title',t.title,'text','maxlength="85"')+input('Owner','owner',t.owner,'text','maxlength="45"')+field('Discipline',sel('type',types.map((s,i)=>[i,s]),t.type))+input('Due on','due',t.due,'date','min="2000-01-01" max="2099-12-31"')+'<div class="wide">'+field('Must follow',sel('dep',[[0,'No dependency'],...site.items.filter(x=>x.id!=id).map(x=>[x.id,x.title])],t.dep))+'</div>',`d=>storeItem(d,${id})`,id?'Save changes':'Create package'))
+}
+function storeItem(d,id){
+ if(!d.title?.trim()||!d.owner?.trim())throw Error('Give the package a name and owner.');
+ let a=site.items.slice(),i=a.findIndex(t=>t.id===id),prev=i<0?{id:Math.max(0,...a.map(x=>x.id))+1,rev:1,state:0}:a[i];
+ if(id&&i<0)throw Error('Package no longer exists.');
+ if(!validSiteDate(d.due))throw Error('Choose a valid date between 2000 and 2099.');
+ if(!types[+d.type]||!Number.isSafeInteger(+d.dep))throw Error('Check the discipline and predecessor.');
+ let t={...prev,title:d.title.trim(),owner:d.owner.trim(),due:d.due,type:+d.type,dep:+d.dep};
+ if(i<0)a.push(t);else a[i]=t;
+ if(forecast(a).some(x=>x.state===2&&x.blocked))throw Error('An approved package cannot have an open predecessor. Issue a revision first.');
+ if(prev.state===2)throw Error('Issue a revision before editing approved work.');
+ site.items=a;filter='All';logSite((id?'Updated ':'Created ')+t.title+' · '+t.owner+' · due '+t.due)
+}
+// Traverse in dependency order so the review preview and revision cascade agree.
+function downstream(items,id){
+ const children=new Map();
+ for(const item of items){
+  if(!children.has(item.dep))children.set(item.dep,[]);
+  children.get(item.dep).push(item);
+ }
+ const result=[],queue=[id],seen=new Set(queue);
+ for(const key of queue){
+  for(const item of children.get(key)||[]){
+   if(seen.has(item.id))throw Error('This dependency creates a loop.');
+   result.push(item);queue.push(item.id);seen.add(item.id);
+  }
+ }
+ return result
+}
+function changeSite(id,op){
+ const t=site.items.find(x=>x.id===id);
+ if(!t||!['approve','changes','revise'].includes(op))return toast('Choose a valid review action.');
+ if(op!=='revise'&&t.state!==0)return toast('Issue a revision before reviewing again.');
+ if(op==='approve'&&forecast(site.items).find(x=>x.id===id).blocked)return toast('Approve the predecessor first.');
+ if(op==='revise'){
+  for(const a of downstream(site.items,id)){
+   if(a.state!==2)continue;
+   a.state=0;
+   site.log.unshift({at:new Date().toISOString(),msg:'Reopened '+a.title+' · R'+a.rev+' after revision of '+t.title})
+  }
+  t.rev++;t.state=0;
+ }else t.state=op==='approve'?2:1;
+ logSite(t.title+' · R'+t.rev+' · '+states[t.state])
+}
+function review(id){
+ const rows=forecast(site.items),byId=new Map(rows.map(t=>[t.id,t])),t=byId.get(id);
+ const prior=[],next=downstream(rows,id),reopens=next.filter(a=>a.state===2);
+ for(let p=byId.get(t.dep);p;p=byId.get(p.dep))prior.unshift(p);
+ const link=a=>`<div class="item wrap">${btn(a.title,`review(${a.id})`,'plain')}<small>R${a.rev} · ${e(a.owner)} · ${states[a.state]}${a.state===2?'':' · Forecast '+fmt(a.end)}</small></div>`;
+ modal('Review R'+t.rev,`<h3>${e(t.title)}</h3><p class="gap">${e(t.owner)} · due ${e(t.due)} · ${e(states[t.state])}</p>`+
+ (t.blocked?note('Waiting on '+byId.get(t.dep).title,'Review the prerequisite below before approving this package.','caution'):'')+
+ (t.state===2?note('Approved revision','Issue a new revision to edit this package. Approved work downstream will reopen.'+(reopens.length?' Affected packages include '+reopens.map(a=>a.title).join(', ')+'.':''),reopens.length?'caution':''):'')+
+ '<div class="gap"></div>'+tools(
+ t.state===0&&!t.blocked?btn('Approve',`changeSite(${id},'approve')`,'primary'):'',
+ t.state===0?btn('Request changes',`changeSite(${id},'changes')`):'',
+ btn('Issue R'+(t.rev+1),`changeSite(${id},'revise')`,t.state===1?'primary':''),
+ t.state!==2?btn('Edit',`editSite(${id})`):'')+
+ (prior.length?'<h3 class="edge">Prerequisites</h3>'+prior.map(link).join(''):'')+
+ (next.length?'<h3 class="edge">Dependent work</h3>'+next.map(link).join(''):''))
+}
+const examples={
+ overdue:['which drawings are overdue','late work today','show missed deadlines','list delayed tasks','what slipped past the due date'],
+ blocked:['show blocked packages','what is waiting on dependencies','which work is held up','list blockers','downstream dependencies'],
+ procurement:['when are materials arriving','list vendor deliveries','show procurement status','where are my suppliers','delivery dates for orders'],
+ approved:['which tasks are complete','show approved packages','finished work','signed off drawings','completed approvals'],
+ changes:['what needs revisions','list revisions requested','pending changes','which changes must be made','changes requested']
+};
+const siteStopWords=new Set('which are what is the my me a an of to for off on where when do show list work tasks drawings drawing packages package today'.split(' '));
+const tokens=s=>(s.toLowerCase().match(/[a-z]+/g)||[]).filter(t=>!siteStopWords.has(t));
+// Multinomial Naive Bayes with uniform class priors and Laplace smoothing.
+function predictIntent(s){
+ let vocab=new Set(tokens(Object.values(examples).flat().join(' '))),query=tokens(s).filter(t=>vocab.has(t));
+ if(!query.length)return '';
+ let ranked=Object.entries(examples).map(([name,a])=>{let v=tokens(a.join(' '));return [name,sum(query.map(t=>Math.log((v.filter(x=>x===t).length+1)/(v.length+vocab.size))))]}).sort((a,b)=>b[1]-a[1]);
+ return ranked[0][1]-ranked[1][1]>.18?ranked[0][0]:''
+}
+const classify={overdue:t=>t.late,blocked:t=>t.blocked,procurement:t=>t.type===1,approved:t=>t.state===2,changes:t=>t.state===1};
+function askSite(v){q=v;answer=predictIntent(v);draw()}
+function parseNotes(s){return s.split('\n').filter(v=>v.trim()).map(v=>{let m=v.trim().match(/^(.{1,45}?) to (.{1,85}?) by (\d{4}-\d\d-\d\d)\.?$/i);
+ if(!m||!m[1].trim()||!m[2].trim()||!validSiteDate(m[3]))return null;
+ return {owner:m[1].trim(),title:m[2].trim(),due:m[3],type:/deliver|order|vendor/i.test(m[2])?1:0,dep:0}})}
+function sitePage(){
+ let rows=forecast(site.items),late=rows.filter(x=>x.late).sort((a,b)=>a.due.localeCompare(b.due)),blocked=rows.filter(x=>x.blocked),done=rows.filter(x=>x.state===2),exposed=rows.filter(x=>x.slip>0);
+ let nav=tabs('Review board','Schedule','Assistant','Activity','Delay simulator'),acts=tools(btn('Export CSV','exportSite()'),btn('+ Package','editSite()','primary'));
+ let top=stats([['Approved',done.length+' / '+rows.length,'Current revisions','good'],['Overdue',late.length,'Open past due date','warn'],['Blocked',blocked.length,'Waiting on earlier work'],['Dates at risk',exposed.length,'After dependency check']]);
+ const byId=new Map(rows.map(t=>[t.id,t]));
+ let menu=sel('View',['All','Overdue','Blocked','Changes requested','Approved',...types],filter,'filter=this.value;draw()');
+ let list=rows.filter(t=>filter==='All'||filter==='Overdue'&&t.late||filter==='Blocked'&&t.blocked||filter==='Changes requested'&&t.state===1||filter==='Approved'&&t.state===2||types[t.type]===filter).sort((a,b)=>(a.state===2)-(b.state===2)||a.due.localeCompare(b.due));
+ let blueprint=`<svg viewBox="0 0 340 190" aria-hidden="true"><defs><pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" fill="none" stroke="#8ac3ac" stroke-width=".6" opacity=".28"/></pattern></defs><rect width="340" height="190" fill="url(#grid)"/><g stroke="#9acbbc" stroke-width="1" fill="#174e46"><path d="M26 120L180 43 326 107 174 183Z" fill="#226056"/><path d="M66 102V65L162 20 260 64V109L164 155Z"/><path d="M66 65L164 109 260 64M164 109V155"/><path d="M66 65L162 20 260 64 164 109Z M99 65L162 36 226 64 164 94Z" fill="#619585" fill-rule="evenodd"/><path d="M99 65L162 36 226 64 164 94Z"/><path d="M162 36V65L133 79M162 65L194 80"/><path stroke="#c3edb8" stroke-width="2" d="M65 84L164 128 261 82M65 91L164 135 261 90"/>${Array.from({length:10},(_,i)=>`<path d="M${72+i*9} ${68+i*4.06}v36 M${170+i*9} ${106-i*4.2}v44"/>`).join('')}<path d="M61 37L167 86 280 33 M162 6V181 M39 127L306 1" fill="none" stroke-dasharray="3 4"/></g></svg>`;
+ let body=`<div class="hero">${blueprint}<div class="label">${site.sample?'Sample project':'Team project'} · ${e(today)}</div><h2>${e(site.name)}</h2><p>${late.length?e(late[0].title)+' is overdue. '+e(late[0].owner)+' owns revision '+late[0].rev+', due '+fmt(late[0].due)+'.':'No packages are past their due date.'}</p><div class="tools">${btn('Project settings','siteSettings()')}</div></div>`+top;
+ if(tab===0)body+=panel('Work packages',table(['Drawing or task','Owner','Due','Status',''],list.map(t=>[e(t.title)+'<small>'+types[t.type]+' · R'+t.rev+'</small>',e(t.owner),`<span class="${t.late?'warn':''}">${fmt(t.due)}</span>`,pill(states[t.state],t.state===2?'ok':t.late||t.state===1?'hot':'')+(t.blocked?'<small>Blocked by '+e(byId.get(t.dep).title)+'</small>':''),btn('Review',`review(${t.id})`)])),menu);
+ if(tab===1)body+=panel('Dependency forecast',table(['Work package','Must follow','Planned','Earliest finish','Slip',''],list.map(t=>[e(t.title),e(byId.get(t.dep)?.title||'—'),fmt(t.due),t.state===2?'Done':fmt(t.end),pill(t.slip?'+'+t.slip+' days':'On plan',t.slip?'hot':'ok'),t.state===2?btn('Review',`review(${t.id})`):btn('Edit',`editSite(${t.id})`)]))+note('Planning rule','Open work waits at least one calendar day after an unfinished predecessor. Adjust a date to recalculate the chain. No crew or holiday constraints.'),menu);
+ if(tab===2){
+ const drawings=/\bdrawings?\b/i.test(q);
+ let ans=answer?rows.filter(t=>classify[answer](t)&&(!drawings||t.type===0)):[];
+ body=grid(panel('Ask about this project',form('<div class="wide">'+input('Question','q',q||'Which drawings are overdue?')+'</div>','d=>askSite(d.q)','Find packages')+'<div class="gap">'+tools(...['Blocked packages','Vendor deliveries','Changes requested'].map(x=>btn(x,`askSite('${x}')`)))+'</div>'+(answer?note('Matched intent · '+answer,ans.length+(drawings?' drawing':' package')+(ans.length===1?'':'s'))+ans.map(t=>`<div class="item">${btn(t.title,`review(${t.id})`,'plain')}<small>${e(t.owner)} · ${fmt(t.due)}</small></div>`).join(''):q?note('No clear match','Try overdue, blocked, procurement, approved or changes.','caution'):'')+'<p class="gap sub">Local text classifier trained on illustrative prompts. Matches one intent. Include “drawing” to limit results to drawings.</p>'),
+ panel('Meeting actions',form('<label class="wide">Owner to action by YYYY-MM-DD<textarea name="lines" rows="5" required>'+e(notes)+'</textarea></label>','d=>{notes=d.lines;draw()}','Extract actions')+parseNotes(notes).map((t,i)=>t?`<div class="item">${e(t.title)}<small>${e(t.owner)} · ${e(t.due)}</small>${btn('Review draft',`editSite(0,parseNotes(notes)[${i}])`,'plain')}</div>`:note('Line '+(i+1),'Use the format above.','caution')).join('')))
+ }
+ if(tab===3)body=panel('Revision history',site.log.length?site.log.map(r=>`<div class="item wrap">${e(r.msg)}<small>${e(new Date(r.at).toLocaleString())}</small></div>`).join(''):'<p class="help">Review a package to record its first change.</p>');
+ if(tab===4)body+=impact(rows)
+ return [nav,acts,body]
+}
+function siteSettings(){modal('Project settings',form(input('Project name','name',site.name,'text','maxlength="50"'),'d=>{if(!d.name)throw Error("Name required");site.name=d.name;logSite("Changed project name")}','Rename')+'<div class="gap"></div>'+tools(btn('Start empty','resetSite(false)'),btn('Reset example','resetSite(true)')))}
+function resetSite(demo){if(confirm('Reset the current board? Prior versions stay in History.')){site=demo?seedSite():{name:'New project',items:[],log:[],sample:false};filter='All';q='';answer='';notes=demo?sampleNotes:'';logSite('Board created')}}
+function exportSite(){csv('packages.csv',[['ID','Title','Type','Owner','Revision','Status','Due','Depends on','Blocked','Earliest finish'],...forecast(site.items).map(t=>[t.id,t.title,types[t.type],t.owner,t.rev,states[t.state],t.due,t.dep,t.blocked,t.end])])}
+
+let what=2,extra=5;
+function impact(rows){
+ const open=rows.filter(t=>t.state!==2&&t.due<'2099-11-30');
+ if(!open.length)return note('No open work','Add a package with a due date before December 2099 to test its knock-on effects.');
+ const t=open.find(t=>t.id===what)||open[0];what=t.id;
+ const orig=new Map(rows.map(r=>[r.id,r.end])),later=shift(t.end,extra);
+ const changed=forecast(site.items.map(x=>x.id===t.id?{...x,due:later}:x));
+ const impacted=changed.filter(r=>r.end>orig.get(r.id)),other=impacted.filter(r=>r.id!==t.id);
+ const from=Date.parse(t.end),range=Math.max(...impacted.map(r=>Date.parse(r.end)))-from;
+ const end=arr=>arr.map(r=>r.end).sort().pop();
+ let diff=(Date.parse(end(changed))-Date.parse(end(rows)))/day;
+ return panel('What if sign-off comes late?',tools(field('Open package',sel('Package',open.map(r=>[r.id,r.title]),what,'what=+this.value;draw()')),field('Delay from forecast',sel('Days',[1,2,3,5,7,14,21,30].map(v=>[v,v+' days']),extra,'extra=+this.value;draw()')))+
+ `<div class="scenario"><b>${e(t.owner)} · ${fmt(t.end)} → ${fmt(later)}</b><p>${other.length} downstream date(s) move. The last package finishes ${diff?'+'+diff+' days later':'on the same day'} (${fmt(end(changed))}).</p></div>`+
+ impacted.map(r=>`<div class="timeline"><span>${e(r.title)}<em>${fmt(orig.get(r.id))} → ${fmt(r.end)} · +${(Date.parse(r.end)-Date.parse(orig.get(r.id)))/day}d</em></span><i><b style="left:${(Date.parse(orig.get(r.id))-from)/range*100}%;width:${(Date.parse(r.end)-Date.parse(orig.get(r.id)))/range*100}%;background:${r.id===what?'#204fc7':'#c75f35'}"></b></i></div>`).join('')+
+ note('Preview only','Each open dependency adds at least one calendar day. Crews, holidays and resourcing are excluded. Edit the package to commit a new due date.')+btn('Edit selected package','editSite('+t.id+')'))
+}
+</script><script>'use strict'
+const projectId=null
+const tasks=['Request changes on Window schedule R3.','Issue R4 of Window schedule.','Approve Window schedule R4.','Open Glazing delivery to check the prerequisite.','The order is ready for review. Close the dialog and finish.']
+let steps=0,clicks=0,start=null,stop=null,member=false
+const sync=()=>{}
+function statusLine(){
+ $('task').textContent=steps+' / 4   ·   '+tasks[steps]
+ $('finish').textContent=steps===4?'View result':'Finish early'
+}
+function advance(){
+ if(steps===4||stop!==null||start===null)return
+ steps++
+ if(steps===4)stop=performance.now()
+ statusLine()
+}
+const originalChange=changeSite,originalReview=review
+changeSite=(id,op)=>{
+ const item=site.items.find(t=>t.id===id),before=item&&[item.rev,item.state]
+ originalChange(id,op)
+ if(id!==2||!item)return
+ if(steps===0&&op==='changes'&&before[0]===3&&before[1]===0&&item.state===1)advance()
+ else if(steps===1&&op==='revise'&&before[1]===1&&item.rev===4&&item.state===0)advance()
+ else if(steps===2&&op==='approve'&&item.rev===4&&before[1]===0&&item.state===2)advance()
+ else if(steps<4)toast('That action changed the exercise. Use Restart to try the original sequence.')
+}
+review=id=>{
+ originalReview(id)
+ if(steps===3&&id===3&&site.items.find(i=>i.id===2)?.state===2&&!forecast(site.items).find(i=>i.id===3)?.blocked)advance()
+}
+function begin(){
+ site=seedSite();q=answer='';filter='All';tab=0;notes=sampleNotes
+ $('brief').hidden=true;$('root').hidden=$('cue').hidden=$('guide').hidden=false
+ draw();steps=clicks=0;stop=null;start=performance.now();statusLine();scrollTo(0,0)
+}
+$('begin').onclick=begin
+$('restart').onclick=()=>{if(confirm('Restart the sample and clear this attempt?'))begin()}
+document.addEventListener('click',ev=>{
+ if(start!==null&&stop===null&&ev.target.closest('#root,#dialog,#guide'))clicks++
+},true)
+$('finish').onclick=()=>{
+ if(stop===null)stop=performance.now()
+ $('root').hidden=$('cue').hidden=$('guide').hidden=true
+ $('reviewSummary').hidden=false
+ $('total').textContent=steps+' of 4 steps completed'
+ $('time').textContent=elapsed()+' seconds · '+clicks+' clicks on the board and in dialogs'
+ scrollTo(0,0)
+}
+function elapsed(){return Math.max(1,Math.round((stop-start)/1000))}
+$('rating').onsubmit=async ev=>{
+ ev.preventDefault()
+ const {role,ease,issue,optin}=Object.fromEntries(new FormData(ev.target))
+ const record={role,ease:Number(ease),issue,steps,clicks,elapsed:elapsed()}
+ download('sitefold-review.json',JSON.stringify(record,null,2))
+ $('response').textContent='Saved locally. Keep this file or share it yourself.'
+}</script></body></html>

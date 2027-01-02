@@ -32,7 +32,7 @@ with sync_playwright() as p:
   assert 'SELECTED' not in page.locator('#citations').inner_text()
   page.screenshot(path=str(out/f'selective-rejected-{view["width"]}.png'),full_page=True)
   page.locator('#q').fill('When did the library open?')
-  for value in ['v2strict','recall','net','strict','lex']:
+  for value in ['precise','broad','coverage','lookup','tree','v2strict','recall','net','strict','lex']:
    page.locator('#method').select_option(value)
    assert page.locator('#answer').inner_text()
   page.locator('#sources').fill('<script>alert(1)</script> The library opened in May 2018.')

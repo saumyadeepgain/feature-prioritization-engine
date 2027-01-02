@@ -1,0 +1,116 @@
+{
+  "supported": 5928,
+  "unsupported": 5945,
+  "train": 111692,
+  "val": 12556,
+  "thresholds": {
+    "balanced": 0.34999993443489075,
+    "strict": 0.9989509582519531,
+    "recall": -1.7629889249801636,
+    "coverage": -0.09375637769699097
+  },
+  "epoch": 9,
+  "modes": {
+    "previous": {
+      "hit": 4566,
+      "accepted": 5686,
+      "rejected": 441,
+      "evidenceRecall": 0.770242914979757,
+      "rejectionRate": 0.07417998317914214,
+      "precision": 0.4080428954423593,
+      "combined": 0.4217131306325276
+    },
+    "previousStrict": {
+      "hit": 1317,
+      "accepted": 1376,
+      "rejected": 5207,
+      "evidenceRecall": 0.222165991902834,
+      "rejectionRate": 0.8758620689655172,
+      "precision": 0.6229895931882686,
+      "combined": 0.5494820180240882
+    },
+    "balanced": {
+      "hit": 2941,
+      "accepted": 3053,
+      "rejected": 4219,
+      "evidenceRecall": 0.49612010796221323,
+      "rejectionRate": 0.7096719932716569,
+      "precision": 0.6154007114459091,
+      "combined": 0.6030489345573992
+    },
+    "coverage": {
+      "hit": 3686,
+      "accepted": 3917,
+      "rejected": 3339,
+      "evidenceRecall": 0.6217948717948718,
+      "rejectionRate": 0.5616484440706476,
+      "precision": 0.5650774183657826,
+      "combined": 0.5916785985008002
+    },
+    "strict": {
+      "hit": 1539,
+      "accepted": 1575,
+      "rejected": 5274,
+      "evidenceRecall": 0.25961538461538464,
+      "rejectionRate": 0.8871320437342305,
+      "precision": 0.6852181656277827,
+      "combined": 0.5738229596563632
+    },
+    "recall": {
+      "hit": 4732,
+      "accepted": 5723,
+      "rejected": 857,
+      "evidenceRecall": 0.7982456140350878,
+      "rejectionRate": 0.1441547518923465,
+      "precision": 0.43770234020904636,
+      "combined": 0.47073191274319887
+    },
+    "forced": {
+      "hit": 4790,
+      "accepted": 5920,
+      "rejected": 30,
+      "evidenceRecall": 0.808029689608637,
+      "rejectionRate": 0.005046257359125316,
+      "precision": 0.40473172792564427,
+      "combined": 0.4059631095763497
+    }
+  },
+  "domain": {
+    "previous": {
+      "answered": 28,
+      "paired": 20,
+      "tokenF1": 0.22832567611621327
+    },
+    "previousStrict": {
+      "answered": 3,
+      "paired": 3,
+      "tokenF1": 0.04160022875315043
+    },
+    "balanced": {
+      "answered": 2,
+      "paired": 2,
+      "tokenF1": 0.02215620425385344
+    },
+    "coverage": {
+      "answered": 9,
+      "paired": 9,
+      "tokenF1": 0.0793419089988207
+    },
+    "strict": {
+      "answered": 0,
+      "paired": 0,
+      "tokenF1": 0
+    },
+    "recall": {
+      "answered": 19,
+      "paired": 18,
+      "tokenF1": 0.18044155625939806
+    },
+    "forced": {
+      "answered": 30,
+      "paired": 22,
+      "tokenF1": 0.26748236908725775
+    }
+  },
+  "questions": 30
+}
